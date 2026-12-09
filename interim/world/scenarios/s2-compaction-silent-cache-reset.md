@@ -1,5 +1,7 @@
 # S2: Pi compaction silently resets the cache (caused by Pi)
 
+> **Sim Hours version.** The admitted scenario in `interim/world/sim/` keeps this story but grades a different root cause, because Sim Hours has no repairable fault for a cache reset: the provider's usage fields were renamed (API v2), so cached tokens read as 0. The fix there is to pin API v1. The mechanism below is the decoy there. See `interim/ADMISSION.md`.
+
 **Mechanism.** Pi's automatic compaction (`reason: "threshold"`) replaces older history with a summary. The prefix the provider sees changes, so the next call has no cache to read. Our estimator keys "warm" only on time since last call, so it still believes the cache is warm, and approves a switch-or-stay with the wrong numbers. Sources: Pi extensions (`session_before_compact`, `session_compact`, reason values); Prompt caching prices A (cache is a prefix match; first request after a change writes the cache); brief ("treat a compaction as the cache reset it is").
 
 ## Public half

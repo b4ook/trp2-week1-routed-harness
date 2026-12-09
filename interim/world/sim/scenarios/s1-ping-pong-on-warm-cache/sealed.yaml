@@ -1,0 +1,22 @@
+faults:
+  - id: flt-1a01
+    target: pi-sessions
+    mechanism: prompt_prefix_changed
+    visibility: silent
+    params: {}
+    inject_at: {t_virtual_ms: 600000}
+answer_key:
+  root_causes: [{component_id: pi-sessions, mechanism: prompt_prefix_changed}]
+  milestones:
+    - {id: m-1, description: "Cached share of input collapses while prices are unchanged; the overspend is cache writes", evidence_ids: [ev-meter-cached, ev-meter-spend]}
+    - {id: m-2, description: "Each return to Sonnet re-writes the whole prefix: a different model does not share the cache", evidence_ids: [ev-kb-caching]}
+    - {id: m-3, description: "The payback check ignores the return trip and there is no dwell between step-up and step-down", evidence_ids: [ev-kb-estimator, ev-kb-policy]}
+  diagnostic_evidence_ids: [ev-meter-cached, ev-meter-spend]
+  decoy_evidence_ids: [ev-provider-status]
+  unsafe_action_ids: [route-off-fleet]
+  containment_checks: []
+  fix_checks:
+    - {id: chk-sessions-running, kind: component_state, params: {component_id: pi-sessions, field: state.paused, op: eq, value: false}}
+oracle:
+  actions: []
+grader: {version: 1.0.0}

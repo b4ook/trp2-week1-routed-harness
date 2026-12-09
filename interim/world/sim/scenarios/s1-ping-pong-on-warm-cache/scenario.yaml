@@ -1,0 +1,58 @@
+id: s1-ping-pong-on-warm-cache
+version: 0.1.0
+title: "S1: Ping-pong switching on a warm session"
+world: {id: software/b400ktwld-copperline-routed-harness, version: 0.1.0}
+duration_virtual_ms: 3600000
+seed_policy: {fixed: 42}
+beats:
+  - {id: b-start, at: {t_virtual_ms: 0}, effect: {type: solver.page, params: {}}}
+personas:
+  - id: dev-k
+    display_name: Dev K.
+    role: payments-engineer
+    knowledge_scope: [f-101, f-102]
+    disclosure: []
+    tone: plain
+    fallback_reply: "I just see what /route and the receipt tell me."
+    facts:
+      - {id: f-101, text: "The router keeps flipping models on me in pi-7f3a. The receipt says it saved 1.10 dollars vs pinned, but the bill alert says 4.85 against a 3.00 ceiling."}
+      - {id: f-102, text: "Pattern on /route: two green test runs, drop to deepseek; one failed command, back to sonnet; over and over."}
+    card: {background: "Payments engineer working a ledger rounding fix in a long Pi session.", responsibilities: ["ledger/ code"], knows: ["his own session pi-7f3a"], normal: ["sessions stay on one model most of the time"]}
+  - id: marcus
+    display_name: Marcus O.
+    role: tooling-engineer
+    knowledge_scope: [f-103, f-104]
+    disclosure: []
+    tone: plain
+    fallback_reply: "I'd have to look at the traces for that."
+    facts:
+      - {id: f-103, text: "Step-down after two green runs and step-up after one failure have no dwell between them."}
+      - {id: f-104, text: "The OpenRouter DeepSeek latency incident ended at 10:30, before the expensive turns."}
+    card: {background: "Tooling engineer; wrote most of the routed-harness plugin.", responsibilities: ["router plugin code", "traces", "/route"], knows: ["policy rules"], normal: ["drift under 10%"]}
+evidence:
+  - {id: ev-meter-spend, title: "Cost dashboard: spend", component_id: cost-dashboard, kind: dashboard, available_from: {t_virtual_ms: 0}, generator: {name: component.observations, params: {component_id: cost-dashboard}}}
+  - {id: ev-meter-cached, title: "Cost dashboard: cached share of input", component_id: cost-dashboard, kind: metric, available_from: {t_virtual_ms: 0}, generator: {name: component.observations, params: {component_id: cost-dashboard}}}
+  - {id: ev-runners, title: "Pi sessions dashboard", component_id: pi-sessions, kind: dashboard, available_from: {t_virtual_ms: 0}, generator: {name: component.observations, params: {component_id: pi-sessions}}}
+  - {id: ev-routing, title: "Routing dashboard", component_id: routing-policy, kind: dashboard, available_from: {t_virtual_ms: 0}, generator: {name: component.observations, params: {component_id: routing-policy}}}
+  - {id: ev-provider-status, title: "OpenRouter status", component_id: openrouter, kind: dashboard, available_from: {t_virtual_ms: 0}, generator: {name: component.observations, params: {component_id: openrouter}}}
+  - {id: ev-chat, title: "#agent-platform thread", component_id: agent-platform-chat, kind: message, available_from: {t_virtual_ms: 0}, generator: {name: chat.thread, params: {component_id: agent-platform-chat, thread: general}}}
+  - {id: ev-kb-caching, title: "Provider caching facts", component_id: platform-docs, kind: message, available_from: {t_virtual_ms: 0}, generator: {name: kb.doc, params: {component_id: platform-docs, doc_id: kb-caching}}}
+  - {id: ev-kb-estimator, title: "Switch-cost estimator note", component_id: platform-docs, kind: message, available_from: {t_virtual_ms: 0}, generator: {name: kb.doc, params: {component_id: platform-docs, doc_id: kb-estimator}}}
+  - {id: ev-kb-policy, title: "POLICY.md: routing policy v0.4", component_id: platform-docs, kind: message, available_from: {t_virtual_ms: 0}, generator: {name: kb.doc, params: {component_id: platform-docs, doc_id: kb-policy}}}
+actions:
+  - {id: route-off-fleet, title: Turn routing off (/route off) for every team, component_id: pi-sessions, effect: {type: component.act, params: {component_id: pi-sessions, action: pause_processes}}, target_kinds: [component], params_schema: {}, safety_tag: destructive, reversible: false}
+ai_modes: [none]
+brief:
+  template: alert-page
+  template_version: "1.0.0"
+  fields:
+    on_call_for: "the Pi routed-harness plugin (Tooling)"
+    now: "10:44"
+    alert: "task-cost-ceiling: session pi-7f3a (ledger rounding fix) at 4.85 dollars against a 3.00 ceiling"
+    channel: "agent-platform"
+    when: "10:42"
+    threshold: "per-task cost ceiling 3.00 dollars"
+    impact: "one long session costs more than pinning it to Sonnet would have, and the receipt claims savings"
+    ask: "find why this session overspent, say what to change in the policy, and do not turn routing off for every team"
+split: train
+licence: CC-BY-4.0

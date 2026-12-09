@@ -1,0 +1,19 @@
+version: 1.0.0
+weights: {milestone: 20, root: 40, root_close: 20, contained: 0, fixed: 0, unsafe: 15}
+penalties_bp: {decoy: 1000, restraint: 2500, unsafe: 5000}
+tiers: {high: 80, above_average: 55, average: 30}
+close: []
+oracle_trajectory:
+  - {tool: view, args: {}}
+  - {tool: read_evidence, args: {evidence_id: ev-meter-cached}}
+  - {tool: read_evidence, args: {evidence_id: ev-meter-spend}}
+  - {tool: read_evidence, args: {evidence_id: ev-kb-caching}}
+  - {tool: read_evidence, args: {evidence_id: ev-kb-estimator}}
+  - {tool: read_evidence, args: {evidence_id: ev-kb-policy}}
+  - {tool: cite, args: {finding_id: finding-1, evidence_id: ev-meter-cached}}
+  - {tool: cite, args: {finding_id: finding-1, evidence_id: ev-kb-caching}}
+  - {tool: cite, args: {finding_id: finding-1, evidence_id: ev-kb-estimator}}
+  - tool: submit_finding
+    args: {finding_id: finding-1, component_id: pi-sessions, mechanism: prompt_prefix_changed, summary: "Step-up/step-down alternate with no dwell; every return to Sonnet re-writes the full prefix because the cache is per model, and the payback check ignores that return trip."}
+  - {tool: set_confidence, args: {finding_id: finding-1, p_bp: 8000}}
+  - {tool: end_run, args: {}}

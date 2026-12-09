@@ -20,7 +20,7 @@ Copperline, a payments company in Toronto, 220 engineers. Internal Tooling team 
 - **Policy file** `policy/routing-policy.yaml` v0.x, described in POLICY.md: allowed models, per-task cost ceiling, latency target, minimum tier for `payments/`, `ledger/`, `auth/`, step-up / step-down / no-switch rules. Engine output is advice; floors apply after it.
 - **Decision engines** behind one interface `suggest(features) -> {model_tier, effort, confidence}`:
   - `rules` (no ML): session features only.
-  - `laya` (Laya open-weight decision model, local sidecar, 512-token input; used because Jev is unavailable).
+  - `laya` (Laya open-weight decision model, local sidecar, 512-token input; used because Jev is unavailable). Laya is the open decision model we use in our own runs; `rules` is the no-ML baseline.
 - **Switch-cost estimator**: before any model change, `stay_cost = prefix × read_rate(current)` if cache warm (now − last_call < TTL) else `prefix × write_rate(current)`; `switch_cost = prefix × write_rate(new)` (or base rate where no write premium). Both logged.
 - **Model pool via OpenRouter** (prices per 1M tokens, OpenRouter API, read 9 Dec 2026):
   | Tier | Model | Input | Output | Cache read | Cache write | Cache TTL |

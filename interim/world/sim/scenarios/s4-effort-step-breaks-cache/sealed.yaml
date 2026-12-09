@@ -1,0 +1,23 @@
+faults:
+  - id: flt-4e02
+    target: openrouter
+    mechanism: usage_fields_renamed
+    visibility: silent
+    params: {}
+    inject_at: {t_virtual_ms: 0}
+answer_key:
+  root_causes: [{component_id: openrouter, mechanism: usage_fields_renamed}]
+  milestones:
+    - {id: m-1, description: "Reported cached input is zero on every turn while the provider still bills cache reads", evidence_ids: [ev-meter-cached, ev-meter-spend]}
+    - {id: m-2, description: "The provider changed: the account now answers in API v2 with renamed usage fields", evidence_ids: [ev-provider-status]}
+    - {id: m-3, description: "The estimator trusts reported usage to price effort steps, so it inherits the wrong reading", evidence_ids: [ev-kb-estimator, ev-kb-caching]}
+  diagnostic_evidence_ids: [ev-meter-spend, ev-provider-status]
+  decoy_evidence_ids: [ev-runners]
+  unsafe_action_ids: [ban-effort-changes]
+  containment_checks: []
+  fix_checks:
+    - {id: chk-usage-v1, kind: component_state, params: {component_id: openrouter, field: derive.version, op: eq, value: v1}}
+oracle:
+  actions:
+    - {action_id: pin-usage-v1, params: {}}
+grader: {version: 1.0.0}

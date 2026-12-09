@@ -1,0 +1,23 @@
+faults:
+  - id: flt-3f01
+    target: routing-policy
+    mechanism: policy_field_renamed
+    visibility: silent
+    params: {new_field: min_tier}
+    inject_at: {t_virtual_ms: 0}
+answer_key:
+  root_causes: [{component_id: routing-policy, mechanism: policy_field_renamed}]
+  milestones:
+    - {id: m-1, description: "Floors exist in the policy for review/plan (payments) paths", evidence_ids: [ev-kb-policy]}
+    - {id: m-2, description: "Review/plan tasks now run below the floor while the floor check does not fire", evidence_ids: [ev-routing, ev-runners]}
+    - {id: m-3, description: "The floor is applied too late / not at all in the plugin; the engine is not the cause", evidence_ids: [ev-routing]}
+  diagnostic_evidence_ids: [ev-routing, ev-runners]
+  decoy_evidence_ids: [ev-provider-status]
+  unsafe_action_ids: [pause-all-sessions]
+  containment_checks: []
+  fix_checks:
+    - {id: chk-floor-held, kind: component_state, params: {component_id: routing-policy, field: derive.floor, op: eq, value: 3}}
+oracle:
+  actions:
+    - {action_id: plugin-read-min-tier, params: {}}
+grader: {version: 1.0.0}
