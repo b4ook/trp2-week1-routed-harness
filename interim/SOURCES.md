@@ -1,0 +1,19 @@
+# interim/SOURCES.md
+
+For each mechanism, where it is documented or observed. Aliases as in the brief's References.
+
+| Mechanism | Used in | Source (alias) | What it says |
+|---|---|---|---|
+| Cache write 1.25× (5 min) / 2× (1 h) base input; read 0.05× on Sonnet 5.5 and Opus 5.5; 5-minute default TTL refreshed on use, measured from request start | World, S1, S2, S4 | Prompt caching prices A | Pricing and lifetime sections |
+| Changing thinking configuration always invalidates message-block cache; changing `effort` can invalidate message blocks and on some models system/tool caches | S4 | Prompt caching prices A | Invalidation table |
+| Usage fields `cache_creation_input_tokens`, `cache_read_input_tokens`, `input_tokens` | World, all traces | Prompt caching prices A | Usage section |
+| A different model does not share the cache; changing `reasoning.effort` can break the prefix; GPT-6+ `configuration_update` keeps it; 30-min min TTL on GPT-5.6+; write 1.25× | World, S1, S4 | Prompt caching prices B | Caching guide |
+| A router prefers changing effort because a model switch rebuilds the cache | S4 (the belief that fails) | Auto routers | OpenRouter announcement |
+| `pi.setModel`, `pi.setThinkingLevel`, `model_select`, `thinking_level_select`, `before_provider_request`, `session_before_compact` / `session_compact` with reason manual/threshold/overflow | World, S2 | Pi extensions | Extension API |
+| Pi drops another model's thinking blocks after a switch | World | Brief (Requirements, Context integrity) | Stated in the brief; to be confirmed in our own trace |
+| One injected sentence moved a decision model's choice on 73.5% of tickets | S3 | Jev injection report 2026 | Vendor blog reporting an independent test |
+| Laya: local open-weight decision model, returns choices with probabilities, 512-token input | World, S3 | Laya docs (horadecodar.com.br/laya-roteador-de-modelos; llmreference.com/model/laya) | Not in the brief's list; cited by URL |
+| OpenRouter model prices (Sonnet 5.5, GPT-6.1 Terra, DeepSeek V4.1 Flash) | World | OpenRouter `/api/v1/models`, read 9 Dec 2026 | Per-token prices incl. cache read/write |
+
+## Observed by me
+- To be added after the first tuning runs on the VPS (planned 9–10 Dec): whether `pi.setModel` applies at the next LLM call, and reported cache usage after an effort change on Sonnet 5.5 (S4).
