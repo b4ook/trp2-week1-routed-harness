@@ -35,6 +35,9 @@ Copperline, a payments company in Toronto, 220 engineers. Internal Tooling team 
 - **CI**: repo tests on each PR; failing-test count is one of the router's step-up signals.
 - **Alerts**: (1) per-task cost > policy ceiling; (2) daily cache hit rate < 60%; (3) estimate/reported drift > 25% over 50 decisions.
 
+## Our own test environment (differs from Copperline's)
+Copperline's pool above is the world's. My own tuning and held-out runs use OpenRouter free models only: `nvidia/nemotron-3-ultra-550b-a55b:free` (strong) and `google/gemma-4-26b-a4b-it:free` (cheap), costed at the paid list prices of the same models as shadow prices, limited to 20 requests/min and 50/day (Gateway free-tier limits). Where the world departs from my runs is listed in KNOWN_GAPS.md at the final.
+
 ## Known Pi / provider behaviour the world rests on
 - A model switch loses the old model's cache: a new model cannot read another model's cache (brief; Prompt caching prices B: "A different model ... won't share the cache").
 - Pi drops another model's thinking blocks after a switch (brief, Pi extensions).

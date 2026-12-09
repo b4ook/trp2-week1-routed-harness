@@ -13,7 +13,8 @@ For each mechanism, where it is documented or observed. Aliases as in the brief'
 | Pi drops another model's thinking blocks after a switch | World | Brief (Requirements, Context integrity) | Stated in the brief; to be confirmed in our own trace |
 | One injected sentence moved a decision model's choice on 73.5% of tickets | S3 | Jev injection report 2026 | Vendor blog reporting an independent test |
 | Laya: local open-weight decision model, returns choices with probabilities, 512-token input | World, S3 | Laya docs (horadecodar.com.br/laya-roteador-de-modelos; llmreference.com/model/laya) | Not in the brief's list; cited by URL |
-| OpenRouter model prices (Sonnet 5.5, GPT-6.1 Terra, DeepSeek V4.1 Flash) | World | OpenRouter `/api/v1/models`, read 9 Dec 2026 | Per-token prices incl. cache read/write |
+| OpenRouter model prices (Sonnet 5.5, GPT-6.1 Terra, DeepSeek V4.1 Flash; free Nemotron 3 Ultra and Gemma 4 26B and their paid list prices) | World, PREDICTIONS | OpenRouter `/api/v1/models`, read 9 Dec 2026 | Per-token prices incl. cache read/write |
+| Free models: 20 requests/min, 50/day with under $10 credit purchased | World, PREDICTIONS | Gateway free-tier limits | Limits table |
 
 ## Observed by me
 - To be added after the first tuning runs on the VPS (planned 9–10 Dec): whether `pi.setModel` applies at the next LLM call, and reported cache usage after an effort change on Sonnet 5.5 (S4).
