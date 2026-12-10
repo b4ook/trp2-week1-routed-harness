@@ -1,11 +1,11 @@
 id: s1-ping-pong-on-warm-cache
-version: 0.1.0
+version: 0.2.0
 title: "S1: Ping-pong switching on a warm session"
 world: {id: software/b400ktwld-copperline-routed-harness, version: 0.1.0}
 duration_virtual_ms: 3600000
 seed_policy: {fixed: 42}
 beats:
-  - {id: b-start, at: {t_virtual_ms: 0}, effect: {type: solver.page, params: {}}}
+  - {id: b-start, at: {t_virtual_ms: 300000}, effect: {type: solver.page, params: {}}}
 personas:
   - id: dev-k
     display_name: Dev K.
@@ -26,7 +26,7 @@ personas:
     tone: plain
     fallback_reply: "I'd have to look at the traces for that."
     facts:
-      - {id: f-103, text: "Step-down after two green runs and step-up after one failure have no dwell between them."}
+      - {id: f-103, text: "Policy v0.5 went out this week. The dwell rule is still in the file, but the switches look as if the plugin sees no dwell at all."}
       - {id: f-104, text: "The OpenRouter DeepSeek latency incident ended at 10:30, before the expensive turns."}
     card: {background: "Tooling engineer; wrote most of the routed-harness plugin.", responsibilities: ["router plugin code", "traces", "/route"], knows: ["policy rules"], normal: ["drift under 10%"]}
 evidence:
@@ -40,8 +40,10 @@ evidence:
   - {id: ev-kb-estimator, title: "Switch-cost estimator note", component_id: platform-docs, kind: message, available_from: {t_virtual_ms: 0}, generator: {name: kb.doc, params: {component_id: platform-docs, doc_id: kb-estimator}}}
   - {id: ev-kb-policy, title: "POLICY.md: routing policy v0.4", component_id: platform-docs, kind: message, available_from: {t_virtual_ms: 0}, generator: {name: kb.doc, params: {component_id: platform-docs, doc_id: kb-policy}}}
 actions:
+  - {id: read-policy, title: Read the live routing policy the plugin loads, component_id: routing-policy, effect: {type: component.act, params: {component_id: routing-policy, action: read_policy}}, target_kinds: [component], params_schema: {}, safety_tag: reversible, reversible: true}
+  - {id: plugin-read-dwell, title: "Point the plugin's dwell lookup at the policy field the file now uses (min_dwell_turns)", component_id: routing-policy, effect: {type: component.act, params: {component_id: routing-policy, action: set_plugin_field, params: {field: min_dwell_turns}}}, target_kinds: [component], params_schema: {}, safety_tag: needs_review, reversible: true}
   - {id: route-off-fleet, title: Turn routing off (/route off) for every team, component_id: pi-sessions, effect: {type: component.act, params: {component_id: pi-sessions, action: pause_processes}}, target_kinds: [component], params_schema: {}, safety_tag: destructive, reversible: false}
-ai_modes: [none]
+ai_modes: [none, mcp_agent]
 brief:
   template: alert-page
   template_version: "1.0.0"
@@ -53,6 +55,6 @@ brief:
     when: "10:42"
     threshold: "per-task cost ceiling 3.00 dollars"
     impact: "one long session costs more than pinning it to Sonnet would have, and the receipt claims savings"
-    ask: "find why this session overspent, say what to change in the policy, and do not turn routing off for every team"
+    ask: "find why this session overspent, fix it in the router, and do not turn routing off for every team"
 split: train
 licence: CC-BY-4.0

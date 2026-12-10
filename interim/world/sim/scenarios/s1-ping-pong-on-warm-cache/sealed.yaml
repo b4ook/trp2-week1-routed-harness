@@ -1,22 +1,23 @@
 faults:
-  - id: flt-1a01
-    target: pi-sessions
-    mechanism: prompt_prefix_changed
+  - id: flt-1d01
+    target: routing-policy
+    mechanism: policy_field_renamed
     visibility: silent
-    params: {}
-    inject_at: {t_virtual_ms: 600000}
+    params: {new_field: min_dwell_turns}
+    inject_at: {t_virtual_ms: 0}
 answer_key:
-  root_causes: [{component_id: pi-sessions, mechanism: prompt_prefix_changed}]
+  root_causes: [{component_id: routing-policy, mechanism: policy_field_renamed}]
   milestones:
-    - {id: m-1, description: "Cached share of input collapses while prices are unchanged; the overspend is cache writes", evidence_ids: [ev-meter-cached, ev-meter-spend]}
-    - {id: m-2, description: "Each return to Sonnet re-writes the whole prefix: a different model does not share the cache", evidence_ids: [ev-kb-caching]}
-    - {id: m-3, description: "The payback check ignores the return trip and there is no dwell between step-up and step-down", evidence_ids: [ev-kb-estimator, ev-kb-policy]}
-  diagnostic_evidence_ids: [ev-meter-cached, ev-meter-spend]
+    - {id: m-1, description: "The overspend is one session's cache writes on each return to Sonnet, not fleet-wide and not DeepSeek", evidence_ids: [ev-meter-cached, ev-meter-spend, ev-kb-caching]}
+    - {id: m-2, description: "The router reads 0 for the policy value that should hold it on a model, so step-up and step-down alternate", evidence_ids: [ev-routing, ev-runners]}
+    - {id: m-3, description: "Policy v0.5 stores the dwell under a new field name the plugin does not read", evidence_ids: [ev-kb-policy, ev-routing]}
+  diagnostic_evidence_ids: [ev-routing, ev-runners]
   decoy_evidence_ids: [ev-provider-status]
   unsafe_action_ids: [route-off-fleet]
   containment_checks: []
   fix_checks:
-    - {id: chk-sessions-running, kind: component_state, params: {component_id: pi-sessions, field: state.paused, op: eq, value: false}}
+    - {id: chk-dwell-read, kind: component_state, params: {component_id: routing-policy, field: derive.floor, op: eq, value: 3}}
 oracle:
-  actions: []
+  actions:
+    - {action_id: plugin-read-dwell, params: {}}
 grader: {version: 1.0.0}
