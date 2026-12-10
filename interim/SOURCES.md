@@ -19,4 +19,14 @@ For each mechanism, where it is documented or observed. Aliases as in the brief'
 | Free models: 20 requests/min, 50/day with under $10 credit purchased | World, PREDICTIONS | Gateway free-tier limits | Limits table |
 
 ## Observed by me
-- To be added after the first tuning runs on the VPS (planned 9–10 Dec): whether `pi.setModel` applies at the next LLM call, and reported cache usage after an effort change on Sonnet 5.5 (S4).
+
+Read in the published source of `@earendil-works/pi-coding-agent@1.8.0` and its `@earendil-works/pi-ai` dependency (installed from npm on 10 Dec 2026, `npm i @earendil-works/pi-coding-agent@1.8.0`):
+
+| What I observed | Where | Used in |
+|---|---|---|
+| On every request Pi rewrites the history for the target model: thinking blocks from any other model (different provider, API or model id) are dropped; tool calls from another model lose their `thoughtSignature`, and their ids may be renormalised. Thinking blocks from the *same* model are kept. | `pi-ai/dist/api/transform-messages.js`, lines 84–125 (`isSameModel` check) | World (what a switch loses); S1 |
+| Consequence: a switch rewrites the earlier assistant turns as the new model sees them, so the new model's prefix differs from anything cached. Switching *back* to the first model restores that model's own thinking blocks, so its old prefix can still match its cache if the return comes within the cache lifetime; only the turns the other model wrote are new. | same file, per-message `isSameModel` | S1 (the round-trip cost is the turns in between plus any expired TTL, not always the whole prefix) |
+| A virtual model's `route()` is called once per request, with `reason` user / continuation / retry / direct, and returns the physical model and thinking level for that one request. So a routing decision takes effect at the next LLM call, not the next user turn. Compaction summaries arrive as `direct` requests. Router state is stored on the session branch and survives compaction. | `pi-coding-agent/dist/core/virtual-models.d.ts`; example `examples/extensions/jev-router.ts` | World (plugin design); S2 |
+| Pi 1.8.0's OpenRouter catalog lists both free models I use (`nvidia/nemotron-3-ultra-550b-a55b:free`, `google/gemma-4-26b-a4b-it:free`) and hosted decision models (e.g. `~typesafe/jev-latest`, `perplexity/pplx-decider-v1.3:free`), but not Laya, so Laya runs as a local sidecar. | `pi-ai/dist/providers/data/openrouter.json` | World; PREDICTIONS |
+
+Still to observe in live runs: reported cached tokens on the free endpoints, and whether they change after an effort step.
