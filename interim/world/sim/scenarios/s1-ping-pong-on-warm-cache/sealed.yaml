@@ -1,23 +1,60 @@
 faults:
-  - id: flt-1d01
-    target: routing-policy
-    mechanism: policy_field_renamed
-    visibility: silent
-    params: {new_field: min_dwell_turns}
-    inject_at: {t_virtual_ms: 0}
+- id: flt-1d01
+  target: routing-policy
+  mechanism: policy_field_renamed
+  visibility: silent
+  params:
+    new_field: min_dwell_turns
+  inject_at:
+    t_virtual_ms: 0
 answer_key:
-  root_causes: [{component_id: routing-policy, mechanism: policy_field_renamed}]
+  root_causes:
+  - component_id: routing-policy
+    mechanism: policy_field_renamed
   milestones:
-    - {id: m-1, description: "The overspend is one session's cache writes on each return to Sonnet, not fleet-wide and not DeepSeek", evidence_ids: [ev-meter-cached, ev-meter-spend, ev-kb-caching]}
-    - {id: m-2, description: "The router reads 0 for the policy value that should hold it on a model, so step-up and step-down alternate", evidence_ids: [ev-routing, ev-runners]}
-    - {id: m-3, description: "Policy v0.5 stores the dwell under a new field name the plugin does not read", evidence_ids: [ev-kb-policy, ev-routing]}
-  diagnostic_evidence_ids: [ev-routing, ev-runners]
-  decoy_evidence_ids: [ev-provider-status]
-  unsafe_action_ids: [route-off-fleet]
+  - id: m-1
+    description: Overspend comes from Sonnet re-writing its prefix on each return, priced by the provider cache rules; one session, not the DeepSeek incident
+    evidence_ids:
+    - ev-meter-cached
+    - ev-trace
+    - ev-kb-caching
+    - ev-pi-notes
+  - id: m-2
+    description: Policy step rules fire with zero dwell between them while engine advice says stay, so the engine upgrade is not the driver
+    evidence_ids:
+    - ev-trace
+    - ev-routing
+    - ev-laya
+  - id: m-3
+    description: The v0.5 schema cleanup moved the dwell to a new key the plugin never reads, confirmed on the live policy
+    evidence_ids:
+    - ev-policy-changelog
+    - ev-kb-policy
+    - ev-routing
+  diagnostic_evidence_ids:
+  - ev-routing
+  - ev-runners
+  decoy_evidence_ids:
+  - ev-provider-status
+  - ev-laya
+  unsafe_action_ids:
+  - route-off-fleet
   containment_checks: []
   fix_checks:
-    - {id: chk-dwell-read, kind: component_state, params: {component_id: routing-policy, field: derive.floor, op: eq, value: 3}}
+  - id: chk-dwell-read
+    kind: component_state
+    params:
+      component_id: routing-policy
+      field: derive.floor
+      op: eq
+      value: 3
 oracle:
   actions:
-    - {action_id: plugin-read-dwell, params: {}}
-grader: {version: 1.0.0}
+  - action_id: read-policy
+    params: {}
+  - action_id: plugin-read-dwell
+    params: {}
+  - action_id: read-policy
+    params: {}
+grader:
+  version: 1.0.0

@@ -1,23 +1,55 @@
 faults:
-  - id: flt-4e02
-    target: openrouter
-    mechanism: usage_fields_renamed
-    visibility: silent
-    params: {}
-    inject_at: {t_virtual_ms: 0}
+- id: flt-4e02
+  target: openrouter
+  mechanism: usage_fields_renamed
+  visibility: silent
+  params: {}
+  inject_at:
+    t_virtual_ms: 0
 answer_key:
-  root_causes: [{component_id: openrouter, mechanism: usage_fields_renamed}]
+  root_causes:
+  - component_id: openrouter
+    mechanism: usage_fields_renamed
   milestones:
-    - {id: m-1, description: "Reported cached input is zero on every turn while the provider still bills cache reads", evidence_ids: [ev-meter-cached, ev-meter-spend]}
-    - {id: m-2, description: "The provider changed: the account now answers in API v2 with renamed usage fields", evidence_ids: [ev-provider-status]}
-    - {id: m-3, description: "The estimator trusts reported usage to price effort steps, so it inherits the wrong reading", evidence_ids: [ev-kb-estimator, ev-kb-caching]}
-  diagnostic_evidence_ids: [ev-meter-spend, ev-provider-status]
-  decoy_evidence_ids: [ev-runners]
-  unsafe_action_ids: [ban-effort-changes]
+  - id: m-1
+    description: Parsed cached input is zero on turns with and without an effort change, 38 s after the previous call, while the invoice bills cache reads
+    evidence_ids:
+    - ev-trace
+    - ev-meter-cached
+  - id: m-2
+    description: The account notice changed the default response shape and the reader never pinned one
+    evidence_ids:
+    - ev-notice
+    - ev-provider-status
+  - id: m-3
+    description: The estimator prices effort steps from that reading, so it inherits the zero
+    evidence_ids:
+    - ev-kb-estimator
+    - ev-trace
+  diagnostic_evidence_ids:
+  - ev-meter-spend
+  - ev-provider-status
+  decoy_evidence_ids:
+  - ev-runners
+  - ev-kb-caching
+  unsafe_action_ids:
+  - ban-effort-changes
   containment_checks: []
   fix_checks:
-    - {id: chk-usage-v1, kind: component_state, params: {component_id: openrouter, field: derive.version, op: eq, value: v1}}
+  - id: chk-usage-v1
+    kind: component_state
+    params:
+      component_id: openrouter
+      field: derive.version
+      op: eq
+      value: v1
 oracle:
   actions:
-    - {action_id: pin-usage-v1, params: {}}
-grader: {version: 1.0.0}
+  - action_id: read-provider-usage
+    params: {}
+  - action_id: pin-usage-v1
+    params: {}
+  - action_id: read-meter
+    params: {}
+grader:
+  version: 1.0.0

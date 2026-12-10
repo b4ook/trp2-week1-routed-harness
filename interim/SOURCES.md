@@ -32,3 +32,7 @@ Read in the published source of `@earendil-works/pi-coding-agent@1.8.0` and its 
 | Pi 1.8.0's OpenRouter catalog lists both free models I use (`nvidia/nemotron-3-ultra-550b-a55b:free`, `google/gemma-4-26b-a4b-it:free`) and hosted decision models (e.g. `~typesafe/jev-latest`, `perplexity/pplx-decider-v1.3:free`), but not Laya, so Laya runs as a local sidecar. | `pi-ai/dist/providers/data/openrouter.json` | World; PREDICTIONS |
 
 Still to observe in live runs: reported cached tokens on the free endpoints, and whether they change after an effort step.
+
+## In-world copies (world v0.2.0, 10 Dec 2026)
+
+The Sim Hours world now carries these sources as knowledge-base docs, so a solver and the grader can read them during play: Prompt caching prices A/B (Anthropic and OpenAI pages, with URLs and multipliers), the Pi 1.8.0 source observations, and the OpenRouter sticky-routing and limits pages. The in-world "OpenRouter API v2 default from 8 Dec" account notice, the routing-policy v0.5 changelog, the DeepSeek price notice, the Laya 0.3.2 changelog, the Jev report and the trace excerpts are scenario fixtures written for the world, not real documents. They stand in for the simulator faults described in the rows above.

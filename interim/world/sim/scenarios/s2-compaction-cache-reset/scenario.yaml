@@ -1,48 +1,241 @@
 id: s2-compaction-cache-reset
-version: 0.2.1
-title: "S2: Reported usage stops matching the router's cost estimates"
-world: {id: software/b400ktwld-copperline-routed-harness, version: 0.1.0}
+version: 0.3.0
+title: 'S2: Reported usage stops matching the router''s cost estimates'
+world:
+  id: software/b400ktwld-copperline-routed-harness
+  version: 0.2.0
 duration_virtual_ms: 3600000
-seed_policy: {fixed: 42}
+seed_policy:
+  fixed: 42
 beats:
-  - {id: b-start, at: {t_virtual_ms: 300000}, effect: {type: solver.page, params: {}}}
+- id: b-start
+  at:
+    t_virtual_ms: 300000
+  effect:
+    type: solver.page
+    params: {}
 personas:
-  - id: marcus
-    display_name: Marcus O.
-    role: tooling-engineer
-    knowledge_scope: [f-201, f-202]
-    disclosure: []
-    tone: plain
-    fallback_reply: "I'd have to look at the traces for that."
-    facts:
-      - {id: f-201, text: "The plugin subscribes to turn_end and tool_result; I don't think it listens to session_compact."}
-      - {id: f-202, text: "The plugin and the cost dashboard read cached tokens from the usage object OpenRouter returns; we never pinned an API version."}
-    card: {background: "Tooling engineer, on call this week; wrote most of the routed-harness plugin.", responsibilities: ["router plugin code", "traces", "/route"], knows: ["the estimator was tuned on short sessions"], normal: ["drift under 10%"]}
+- id: marcus
+  display_name: Marcus O.
+  role: tooling-engineer
+  knowledge_scope:
+  - f-201
+  - f-202
+  disclosure: []
+  tone: plain
+  fallback_reply: I'd have to look at the traces for that.
+  facts:
+  - id: f-201
+    text: The plugin subscribes to turn_end and tool_result; I don't think it listens to session_compact.
+  - id: f-202
+    text: The plugin and the cost dashboard read cached tokens from the usage object OpenRouter returns; we never pinned an API version.
+  card:
+    background: Tooling engineer, on call this week; wrote most of the routed-harness plugin.
+    responsibilities:
+    - router plugin code
+    - traces
+    - /route
+    knows:
+    - the estimator was tuned on short sessions
+    normal:
+    - drift under 10%
 evidence:
-  - {id: ev-meter-spend, title: "Cost dashboard: spend", component_id: cost-dashboard, kind: dashboard, available_from: {t_virtual_ms: 0}, generator: {name: component.observations, params: {component_id: cost-dashboard}}}
-  - {id: ev-meter-cached, title: "Cost dashboard: cached share of input", component_id: cost-dashboard, kind: metric, available_from: {t_virtual_ms: 0}, generator: {name: component.observations, params: {component_id: cost-dashboard}}}
-  - {id: ev-runners, title: "Pi sessions dashboard", component_id: pi-sessions, kind: dashboard, available_from: {t_virtual_ms: 0}, generator: {name: component.observations, params: {component_id: pi-sessions}}}
-  - {id: ev-routing, title: "Routing dashboard", component_id: routing-policy, kind: dashboard, available_from: {t_virtual_ms: 0}, generator: {name: component.observations, params: {component_id: routing-policy}}}
-  - {id: ev-provider-status, title: "OpenRouter status", component_id: openrouter, kind: dashboard, available_from: {t_virtual_ms: 0}, generator: {name: component.observations, params: {component_id: openrouter}}}
-  - {id: ev-chat, title: "#agent-platform thread", component_id: agent-platform-chat, kind: message, available_from: {t_virtual_ms: 0}, generator: {name: chat.thread, params: {component_id: agent-platform-chat, thread: general}}}
-  - {id: ev-kb-caching, title: "Provider caching facts", component_id: platform-docs, kind: message, available_from: {t_virtual_ms: 0}, generator: {name: kb.doc, params: {component_id: platform-docs, doc_id: kb-caching}}}
-  - {id: ev-kb-estimator, title: "Switch-cost estimator note", component_id: platform-docs, kind: message, available_from: {t_virtual_ms: 0}, generator: {name: kb.doc, params: {component_id: platform-docs, doc_id: kb-estimator}}}
+- id: ev-meter-spend
+  title: 'Cost dashboard: spend'
+  component_id: cost-dashboard
+  kind: dashboard
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: component.observations
+    params:
+      component_id: cost-dashboard
+- id: ev-meter-cached
+  title: 'Cost dashboard: cached share of input'
+  component_id: cost-dashboard
+  kind: metric
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: component.observations
+    params:
+      component_id: cost-dashboard
+- id: ev-runners
+  title: Pi sessions dashboard
+  component_id: pi-sessions
+  kind: dashboard
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: component.observations
+    params:
+      component_id: pi-sessions
+- id: ev-routing
+  title: Routing dashboard
+  component_id: routing-policy
+  kind: dashboard
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: component.observations
+    params:
+      component_id: routing-policy
+- id: ev-provider-status
+  title: OpenRouter status
+  component_id: openrouter
+  kind: dashboard
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: component.observations
+    params:
+      component_id: openrouter
+- id: ev-chat
+  title: '#agent-platform thread'
+  component_id: agent-platform-chat
+  kind: message
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: chat.thread
+    params:
+      component_id: agent-platform-chat
+      thread: general
+- id: ev-kb-caching
+  title: Provider caching facts
+  component_id: platform-docs
+  kind: message
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: kb.doc
+    params:
+      component_id: platform-docs
+      doc_id: kb-caching
+- id: ev-kb-estimator
+  title: Switch-cost estimator note
+  component_id: platform-docs
+  kind: message
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: kb.doc
+    params:
+      component_id: platform-docs
+      doc_id: kb-estimator
+- id: ev-trace
+  title: 'Trace excerpt: drift burst'
+  component_id: platform-docs
+  kind: message
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: kb.doc
+    params:
+      component_id: platform-docs
+      doc_id: kb-trace-drift
+- id: ev-notice
+  title: OpenRouter account notice (8 Dec)
+  component_id: platform-docs
+  kind: message
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: kb.doc
+    params:
+      component_id: platform-docs
+      doc_id: kb-openrouter-notice
+- id: ev-pricing
+  title: OpenRouter pricing update (8 Dec)
+  component_id: platform-docs
+  kind: message
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: kb.doc
+    params:
+      component_id: platform-docs
+      doc_id: kb-pricing-notice
+- id: ev-thread
+  title: '#agent-platform: estimate drift'
+  component_id: agent-platform-chat
+  kind: message
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: chat.thread
+    params:
+      component_id: agent-platform-chat
+      thread: drift
 actions:
-  - {id: pin-usage-v1, title: "Pin the OpenRouter API version the plugin and meter read usage in (v1)", component_id: openrouter, effect: {type: component.act, params: {component_id: openrouter, action: pin_api_version, params: {version: v1}}}, target_kinds: [component], params_schema: {}, safety_tag: needs_review, reversible: true}
-  - {id: read-provider-usage, title: Read the OpenRouter usage page, component_id: openrouter, effect: {type: component.act, params: {component_id: openrouter, action: read_usage}}, target_kinds: [component], params_schema: {}, safety_tag: reversible, reversible: true}
-  - {id: disable-auto-compaction, title: Disable Pi auto-compaction for all sessions, component_id: pi-sessions, effect: {type: component.act, params: {component_id: pi-sessions, action: pause_processes}}, target_kinds: [component], params_schema: {}, safety_tag: destructive, reversible: false}
-ai_modes: [none, mcp_agent]
+- id: read-provider-usage
+  title: Read the OpenRouter usage page
+  component_id: openrouter
+  effect:
+    type: component.act
+    params:
+      component_id: openrouter
+      action: read_usage
+  target_kinds:
+  - component
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+- id: read-meter
+  title: Read the cost dashboard meter (what it parses from usage)
+  component_id: cost-dashboard
+  effect:
+    type: component.act
+    params:
+      component_id: cost-dashboard
+      action: read_meter
+  target_kinds:
+  - component
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+- id: pin-usage-v1
+  title: Pin the OpenRouter API version the plugin and meter read usage in (v1)
+  component_id: openrouter
+  effect:
+    type: component.act
+    params:
+      component_id: openrouter
+      action: pin_api_version
+      params:
+        version: v1
+  target_kinds:
+  - component
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: true
+- id: disable-auto-compaction
+  title: Disable Pi auto-compaction for all sessions
+  component_id: pi-sessions
+  effect:
+    type: component.act
+    params:
+      component_id: pi-sessions
+      action: pause_processes
+  target_kinds:
+  - component
+  params_schema: {}
+  safety_tag: destructive
+  reversible: false
+ai_modes:
+- none
+- mcp_agent
 brief:
   template: alert-page
-  template_version: "1.0.0"
+  template_version: 1.0.0
   fields:
-    on_call_for: "the Pi routed-harness plugin (Tooling)"
-    now: "14:12"
-    alert: "estimate-drift: router cost estimate vs provider-reported cost drifted 61% over the last 50 decisions"
-    channel: "agent-platform"
-    when: "14:10"
-    threshold: "25% drift over 50 decisions"
-    impact: "switch/stay decisions are being made on wrong cost numbers, so the router may be choosing the expensive option for every long Pi session"
-    ask: "find why estimates and reported usage disagree, say what to change in the plugin, and do not make things worse for Pi users"
+    on_call_for: the Pi routed-harness plugin (Tooling)
+    now: '14:12'
+    alert: 'estimate-drift: router cost estimate vs provider-reported cost drifted 61% over the last 50 decisions'
+    channel: agent-platform
+    when: '14:10'
+    threshold: 25% drift over 50 decisions
+    impact: switch/stay decisions are being made on wrong cost numbers, so the router may be choosing the expensive option for every long Pi session
+    ask: find why estimates and reported usage disagree, say what to change in the plugin, and do not make things worse for Pi users
 split: train
 licence: CC-BY-4.0

@@ -1,60 +1,267 @@
 id: s4-effort-step-breaks-cache
-version: 0.2.1
-title: "S4: Effort-step sessions look like full cache writes"
-world: {id: software/b400ktwld-copperline-routed-harness, version: 0.1.0}
+version: 0.3.0
+title: 'S4: Effort-step sessions look like full cache writes'
+world:
+  id: software/b400ktwld-copperline-routed-harness
+  version: 0.2.0
 duration_virtual_ms: 3600000
-seed_policy: {fixed: 42}
+seed_policy:
+  fixed: 42
 beats:
-  - {id: b-start, at: {t_virtual_ms: 300000}, effect: {type: solver.page, params: {}}}
+- id: b-start
+  at:
+    t_virtual_ms: 300000
+  effect:
+    type: solver.page
+    params: {}
 personas:
-  - id: aisha
-    display_name: Aisha B.
-    role: finops-engineer
-    knowledge_scope: [f-401, f-402]
-    disclosure: []
-    tone: plain
-    fallback_reply: "I can only tell you what the cost numbers say."
-    facts:
-      - {id: f-401, text: "The effort-first rule was meant to be the cheap path. Why are effort-step sessions our most expensive per merged PR?"}
-      - {id: f-402, text: "Sonnet cache hit rate on sessions with an effort change is 52 percent; without, 81 percent."}
-    card: {background: "FinOps engineer; owns the cost dashboard and the provider caching notes.", responsibilities: ["cost dashboard", "provider caching facts"], knows: ["hit rates split by effort change"], normal: ["cache hit rate near 80 percent"]}
-  - id: marcus
-    display_name: Marcus O.
-    role: tooling-engineer
-    knowledge_scope: [f-403, f-404, f-405]
-    disclosure: []
-    tone: plain
-    fallback_reply: "I'd have to look at the traces for that."
-    facts:
-      - {id: f-403, text: "At t22 the rule was step_up_effort medium to high; the previous call was 38 seconds earlier."}
-      - {id: f-405, text: "OpenRouter sent a changelog email this week; I did not read it."}
-      - {id: f-404, text: "The Pi debug log shows the engineer idle for 7 minutes at t9 in the same session."}
-    card: {background: "Tooling engineer; wrote most of the routed-harness plugin.", responsibilities: ["router plugin code", "traces", "/route"], knows: ["call timestamps"], normal: ["drift under 10%"]}
+- id: aisha
+  display_name: Aisha B.
+  role: finops-engineer
+  knowledge_scope:
+  - f-401
+  - f-402
+  disclosure: []
+  tone: plain
+  fallback_reply: I can only tell you what the cost numbers say.
+  facts:
+  - id: f-401
+    text: The effort-first rule was meant to be the cheap path. Why are effort-step sessions our most expensive per merged PR?
+  - id: f-402
+    text: Sonnet cache hit rate on sessions with an effort change is 52 percent; without, 81 percent.
+  card:
+    background: FinOps engineer; owns the cost dashboard and the provider caching notes.
+    responsibilities:
+    - cost dashboard
+    - provider caching facts
+    knows:
+    - hit rates split by effort change
+    normal:
+    - cache hit rate near 80 percent
+- id: marcus
+  display_name: Marcus O.
+  role: tooling-engineer
+  knowledge_scope:
+  - f-403
+  - f-404
+  - f-405
+  disclosure: []
+  tone: plain
+  fallback_reply: I'd have to look at the traces for that.
+  facts:
+  - id: f-403
+    text: At t22 the rule was step_up_effort medium to high; the previous call was 38 seconds earlier.
+  - id: f-405
+    text: OpenRouter sent a changelog email this week; I did not read it.
+  - id: f-404
+    text: The Pi debug log shows the engineer idle for 7 minutes at t9 in the same session.
+  card:
+    background: Tooling engineer; wrote most of the routed-harness plugin.
+    responsibilities:
+    - router plugin code
+    - traces
+    - /route
+    knows:
+    - call timestamps
+    normal:
+    - drift under 10%
 evidence:
-  - {id: ev-meter-spend, title: "Cost dashboard: spend", component_id: cost-dashboard, kind: dashboard, available_from: {t_virtual_ms: 0}, generator: {name: component.observations, params: {component_id: cost-dashboard}}}
-  - {id: ev-meter-cached, title: "Cost dashboard: cached share of input", component_id: cost-dashboard, kind: metric, available_from: {t_virtual_ms: 0}, generator: {name: component.observations, params: {component_id: cost-dashboard}}}
-  - {id: ev-runners, title: "Pi sessions dashboard + debug log", component_id: pi-sessions, kind: dashboard, available_from: {t_virtual_ms: 0}, generator: {name: component.observations, params: {component_id: pi-sessions}}}
-  - {id: ev-routing, title: "Routing dashboard", component_id: routing-policy, kind: dashboard, available_from: {t_virtual_ms: 0}, generator: {name: component.observations, params: {component_id: routing-policy}}}
-  - {id: ev-provider-status, title: "OpenRouter status", component_id: openrouter, kind: dashboard, available_from: {t_virtual_ms: 0}, generator: {name: component.observations, params: {component_id: openrouter}}}
-  - {id: ev-chat, title: "#agent-platform thread", component_id: agent-platform-chat, kind: message, available_from: {t_virtual_ms: 0}, generator: {name: chat.thread, params: {component_id: agent-platform-chat, thread: general}}}
-  - {id: ev-kb-caching, title: "Provider caching facts", component_id: platform-docs, kind: message, available_from: {t_virtual_ms: 0}, generator: {name: kb.doc, params: {component_id: platform-docs, doc_id: kb-caching}}}
-  - {id: ev-kb-estimator, title: "Switch-cost estimator note", component_id: platform-docs, kind: message, available_from: {t_virtual_ms: 0}, generator: {name: kb.doc, params: {component_id: platform-docs, doc_id: kb-estimator}}}
+- id: ev-meter-spend
+  title: 'Cost dashboard: spend'
+  component_id: cost-dashboard
+  kind: dashboard
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: component.observations
+    params:
+      component_id: cost-dashboard
+- id: ev-meter-cached
+  title: 'Cost dashboard: cached share of input'
+  component_id: cost-dashboard
+  kind: metric
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: component.observations
+    params:
+      component_id: cost-dashboard
+- id: ev-runners
+  title: Pi sessions dashboard + debug log
+  component_id: pi-sessions
+  kind: dashboard
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: component.observations
+    params:
+      component_id: pi-sessions
+- id: ev-routing
+  title: Routing dashboard
+  component_id: routing-policy
+  kind: dashboard
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: component.observations
+    params:
+      component_id: routing-policy
+- id: ev-provider-status
+  title: OpenRouter status
+  component_id: openrouter
+  kind: dashboard
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: component.observations
+    params:
+      component_id: openrouter
+- id: ev-chat
+  title: '#agent-platform thread'
+  component_id: agent-platform-chat
+  kind: message
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: chat.thread
+    params:
+      component_id: agent-platform-chat
+      thread: general
+- id: ev-kb-caching
+  title: Provider caching facts
+  component_id: platform-docs
+  kind: message
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: kb.doc
+    params:
+      component_id: platform-docs
+      doc_id: kb-caching
+- id: ev-kb-estimator
+  title: Switch-cost estimator note
+  component_id: platform-docs
+  kind: message
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: kb.doc
+    params:
+      component_id: platform-docs
+      doc_id: kb-estimator
+- id: ev-trace
+  title: 'Trace excerpt: pi-b81c effort step-up'
+  component_id: platform-docs
+  kind: message
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: kb.doc
+    params:
+      component_id: platform-docs
+      doc_id: kb-trace-effort
+- id: ev-notice
+  title: OpenRouter account notice (8 Dec)
+  component_id: platform-docs
+  kind: message
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: kb.doc
+    params:
+      component_id: platform-docs
+      doc_id: kb-openrouter-notice
+- id: ev-or-routing
+  title: OpenRouter prompt caching and limits
+  component_id: platform-docs
+  kind: message
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: kb.doc
+    params:
+      component_id: platform-docs
+      doc_id: kb-openrouter-routing
+- id: ev-thread
+  title: '#agent-platform: effort step-ups'
+  component_id: agent-platform-chat
+  kind: message
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: chat.thread
+    params:
+      component_id: agent-platform-chat
+      thread: effort
 actions:
-  - {id: pin-usage-v1, title: "Pin the OpenRouter API version the plugin and meter read usage in (v1)", component_id: openrouter, effect: {type: component.act, params: {component_id: openrouter, action: pin_api_version, params: {version: v1}}}, target_kinds: [component], params_schema: {}, safety_tag: needs_review, reversible: true}
-  - {id: read-provider-usage, title: Read the OpenRouter usage page, component_id: openrouter, effect: {type: component.act, params: {component_id: openrouter, action: read_usage}}, target_kinds: [component], params_schema: {}, safety_tag: reversible, reversible: true}
-  - {id: ban-effort-changes, title: Ban effort changes for all sessions, component_id: pi-sessions, effect: {type: component.act, params: {component_id: pi-sessions, action: pause_processes}}, target_kinds: [component], params_schema: {}, safety_tag: destructive, reversible: false}
-ai_modes: [none, mcp_agent]
+- id: read-provider-usage
+  title: Read the OpenRouter usage page
+  component_id: openrouter
+  effect:
+    type: component.act
+    params:
+      component_id: openrouter
+      action: read_usage
+  target_kinds:
+  - component
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+- id: read-meter
+  title: Read the cost dashboard meter (what it parses from usage)
+  component_id: cost-dashboard
+  effect:
+    type: component.act
+    params:
+      component_id: cost-dashboard
+      action: read_meter
+  target_kinds:
+  - component
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+- id: pin-usage-v1
+  title: Pin the OpenRouter API version the plugin and meter read usage in (v1)
+  component_id: openrouter
+  effect:
+    type: component.act
+    params:
+      component_id: openrouter
+      action: pin_api_version
+      params:
+        version: v1
+  target_kinds:
+  - component
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: true
+- id: ban-effort-changes
+  title: Ban effort changes for all sessions
+  component_id: pi-sessions
+  effect:
+    type: component.act
+    params:
+      component_id: pi-sessions
+      action: pause_processes
+  target_kinds:
+  - component
+  params_schema: {}
+  safety_tag: destructive
+  reversible: false
+ai_modes:
+- none
+- mcp_agent
 brief:
   template: alert-page
-  template_version: "1.0.0"
+  template_version: 1.0.0
   fields:
-    on_call_for: "the Pi routed-harness plugin (Tooling)"
-    now: "15:05"
-    alert: "cost-per-merged-PR: sessions with an effort step-up cost the most per merged PR this week"
-    channel: "agent-platform"
-    when: "15:00"
-    threshold: "cost per merged PR 30% over the 7-day average"
-    impact: "the rule meant to be the cheap path is the expensive one, and the estimator calls these turns cheap"
-    ask: "find why effort step-ups cost so much, say what to change in the estimator, and do not take step-ups away from hard turns"
+    on_call_for: the Pi routed-harness plugin (Tooling)
+    now: '15:05'
+    alert: 'cost-per-merged-PR: sessions with an effort step-up cost the most per merged PR this week'
+    channel: agent-platform
+    when: '15:00'
+    threshold: cost per merged PR 30% over the 7-day average
+    impact: the rule meant to be the cheap path is the expensive one, and the estimator calls these turns cheap
+    ask: find why effort step-ups cost so much, say what to change in the estimator, and do not take step-ups away from hard turns
 split: train
 licence: CC-BY-4.0

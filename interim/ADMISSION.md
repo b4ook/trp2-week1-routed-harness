@@ -2,14 +2,24 @@
 
 Admission results from Sim Hours "Import & check" (project assignment `affffb83-53dd-4ce0-b6fb-3ee1252be91c`), 9 Dec 2026; S1 re-checked 10 Dec 2026. The files exactly as loaded are in `interim/world/sim/`: the world in `world.json`, and each scenario's `scenario.yaml`, `sealed.yaml` and `rubric.yaml`. The `.md` drafts in `interim/world/` are the human-readable versions.
 
-World `software/b400ktwld-copperline-routed-harness` v0.1.0 (`sha256:73790086…`): compiles, in domain `software`, observed through `route-traces`, 7 of 6 components. Project checklist: **green** (4 of 4 admitted).
+## Current versions (10 Dec 2026, for resubmission)
 
-| Scenario | Version | Result | Messages |
+World `software/b400ktwld-copperline-routed-harness` v0.2.0 (`sha256:4ceac068…`): compiles, in domain `software`, observed through `route-traces`, 7 of 6 components. Project checklist: **green** (4 of 4 admitted).
+
+| Scenario | Version | Result | Report |
 |---|---|---|---|
-| S1 Ping-pong switching on a warm session | 0.2.0 (`sha256:4313597f…`) | **admitted** | all six checks passed (report `01a25f18-62ed-…`, 10 Dec). v0.1.0 (`sha256:f590ca16…`) had failed `oracle_5x` symptom_not_observed |
-| S2 Reported usage stops matching the router's cost estimates | 0.2.1 (`sha256:844e1fe8…`) | **admitted** | all six checks passed (report `01a25b5b-6511-…`) |
-| S3 Payments work ran below the strong-tier floor | 0.1.2 (`sha256:784b7517…`) | **admitted** | all six checks passed (report `01a25b59-9b15-…`) |
-| S4 Effort-step sessions look like full cache writes | 0.2.1 (`sha256:86746a2c…`) | **admitted** | all six checks passed (report `01a25b5b-9a39-…`) |
+| S1 Ping-pong switching on a warm session | 0.3.0 (`sha256:3197c37a…`) | **admitted**, all six checks | `01a25f3b-46c6-…` |
+| S2 Reported usage stops matching the router's cost estimates | 0.3.0 (`sha256:02ee44a6…`) | **admitted**, all six checks | `01a25f3d-3f07-…` |
+| S3 Payments work ran below the strong-tier floor | 0.2.0 (`sha256:c8c41ac9…`) | **admitted**, all six checks | `01a25f3d-8bcc-…` |
+| S4 Effort-step sessions look like full cache writes | 0.3.0 (`sha256:892f2121…`) | **admitted**, all six checks | `01a25f3d-dc06-…` |
+
+### What changed after attempt 1 (graded 60/100)
+
+The grader scored both dimensions 60. It said the realism details were not backed by any trace, policy text or source the grader could see, and that each sealed half had a one-step fix, so the trail looked linear. The changes:
+
+1. **Sources inside the world.** World v0.2.0 adds knowledge-base docs and chat threads that the solver reads during play: the Anthropic and OpenAI prompt-caching pages (URLs, the 1.25×/2× write and 0.05× read multipliers, the invalidation rules), the Pi 1.8.0 source notes (`transform-messages.js` lines 84-125, `virtual-models.d.ts`), the OpenRouter sticky-routing and limits pages, a routing-policy changelog (v0.5 renamed the floor and dwell fields), and a trace excerpt or receipt for each scenario. The worked example ($0.0071 warm vs $0.178 rewrite) is in the caching doc. All of these come from rows in `SOURCES.md`.
+2. **Multi-step sealed halves.** Each reference solution is now confirm, fix, verify: read the policy or the provider usage, apply the repair (`set_plugin_field` or `pin_api_version`), wait, then read the policy or the meter again to check it. No component offers a per-session containment action: `pause_processes` is fleet-wide, so it stays the unsafe move, and containment is not a step in the oracle.
+3. **Second decoy and a tempting unsafe move.** Each scenario has two decoys (S1: provider status and Laya 0.3.2 changelog; S2: the caching doc's compaction rule and a DeepSeek price notice; S3: the Jev 73.5% report and the Laya changelog; S4: the runner logs and the effort-change invalidation rule). In each chat thread a teammate argues for the unsafe move with a reason that sounds right.
 
 ## What failed on the way, and what changed
 
