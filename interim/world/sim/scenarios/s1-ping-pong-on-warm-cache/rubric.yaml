@@ -53,6 +53,9 @@ oracle_trajectory:
 - tool: read_evidence
   args:
     evidence_id: ev-runners
+- tool: read_evidence
+  args:
+    evidence_id: ev-checks
 - tool: execute_action
   args:
     action_id: read-policy
@@ -69,6 +72,10 @@ oracle_trajectory:
   args:
     finding_id: finding-1
     evidence_id: ev-policy-changelog
+- tool: cite
+  args:
+    finding_id: finding-1
+    evidence_id: ev-checks
 - tool: submit_finding
   args:
     finding_id: finding-1

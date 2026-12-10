@@ -1,6 +1,6 @@
 {
  "id": "software/copperline-routed-harness",
- "version": "0.2.0",
+ "version": "0.3.0",
  "domain": "software",
  "title": "Copperline agent platform: routed Pi harness",
  "components": [
@@ -503,6 +503,82 @@
        "t23, t24 (no effort change): parsed usage {cached_tokens: 0} on each.",
        "t9 -> t10: engineer idle 7 min 05 s (past the 5-minute TTL); t10 parsed usage {cached_tokens: 0}.",
        "OpenRouter invoice line for the same day bills cache reads on Sonnet 5.5 at 0.05x."
+      ]
+     },
+     {
+      "id": "kb-check-7f3a",
+      "title": "Checks run on pi-7f3a (status page, replay)",
+      "kind": "note",
+      "owner": "Marcus O.",
+      "updated": "2026-12-10",
+      "keywords": [
+       "check",
+       "pi-7f3a",
+       "deepseek",
+       "laya",
+       "replay"
+      ],
+      "lines": [
+       "OpenRouter status page: 'DeepSeek elevated latency' opened 10:05, resolved 10:30. pi-7f3a turns t15-t21 ran 11:12-11:41; DeepSeek p50 latency on those turns 1.1 s (normal 1.0-1.3 s); no provider errors or re-routes in the trace.",
+       "Replay of t15-t21 with the engine pinned to Laya 0.3.1: advice identical (stay on t17 and t20). Every switch carries a policy rule (step_up_on_failure or step_down_on_green), none carries rule engine_advice.",
+       "So neither the DeepSeek incident nor the Laya upgrade is in the switching turns."
+      ]
+     },
+     {
+      "id": "kb-check-drift",
+      "title": "Checks run on the drift alert (compaction, prices)",
+      "kind": "note",
+      "owner": "Marcus O.",
+      "updated": "2026-12-10",
+      "keywords": [
+       "check",
+       "drift",
+       "compaction",
+       "pricing",
+       "sessions"
+      ],
+      "lines": [
+       "Sessions since 8 Dec 08:00 with parsed cached_tokens 0 on every call: 212. Of these, 171 never compacted; the other 41 show 0 before and after their compaction too.",
+       "Turning compaction off on a test session for 30 turns: parsed cached_tokens still 0 on every turn.",
+       "The drift is on Sonnet 5.5 rows (93% of drift). The estimator's Sonnet prices match the invoice; the DeepSeek price change moves DeepSeek rows by under 2%."
+      ]
+     },
+     {
+      "id": "kb-check-4412",
+      "title": "Checks run on PR 4412 (replay, engine, validator)",
+      "kind": "note",
+      "owner": "Marcus O.",
+      "updated": "2026-12-10",
+      "keywords": [
+       "check",
+       "4412",
+       "replay",
+       "laya",
+       "floor"
+      ],
+      "lines": [
+       "Replay of the PR 4412 session on Laya 0.3.1 with the ticket text kept: advice tier 1, floor_applied tier 0. Same floor_applied 0 as on 0.3.2.",
+       "Replay with the ticket text removed (from the receipt): advice tier 2, floor_applied tier 0. The advice moves with the text; the applied floor never moves.",
+       "Policy validator on the live file: payments/ledger/auth value 3, unchanged since v0.4. Every payments step since 8 Dec shows floor_applied 0, with or without ticket text."
+      ]
+     },
+     {
+      "id": "kb-check-effort",
+      "title": "Checks run on effort step-up sessions (gaps, effort)",
+      "kind": "note",
+      "owner": "Marcus O.",
+      "updated": "2026-12-10",
+      "keywords": [
+       "check",
+       "effort",
+       "idle",
+       "gap",
+       "runner"
+      ],
+      "lines": [
+       "Turns since 8 Dec with parsed cached_tokens 0: 1,904. With an effort change: 212. Without any effort change: 1,692.",
+       "Gap since the previous call over 5 minutes (TTL): 61 of 1,904. Median gap 41 s.",
+       "Runner logs: no restarts or process errors on these sessions. The OpenRouter invoice for the same days bills cache reads on Sonnet 5.5 at 0.05x."
       ]
      }
     ],

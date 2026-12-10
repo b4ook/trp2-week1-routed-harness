@@ -1,9 +1,9 @@
 id: s1-ping-pong-on-warm-cache
-version: 0.3.0
+version: 0.4.0
 title: 'S1: Ping-pong switching on a warm session'
 world:
   id: software/b400ktwld-copperline-routed-harness
-  version: 0.2.0
+  version: 0.3.0
 duration_virtual_ms: 3600000
 seed_policy:
   fixed: 42
@@ -211,6 +211,17 @@ evidence:
     params:
       component_id: agent-platform-chat
       thread: pi-7f3a
+- id: ev-checks
+  title: Checks run on pi-7f3a
+  component_id: platform-docs
+  kind: message
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: kb.doc
+    params:
+      component_id: platform-docs
+      doc_id: kb-check-7f3a
 actions:
 - id: read-policy
   title: Read the live routing policy the plugin loads

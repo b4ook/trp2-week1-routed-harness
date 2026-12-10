@@ -18,6 +18,12 @@ answer_key:
     - ev-receipt
     - ev-kb-policy
     - ev-routing
+  - id: m-0
+    description: Replays on the older engine and without the ticket text leave the applied floor at zero, so neither decoy lowers the floor
+    evidence_ids:
+    - ev-checks
+    - ev-jev
+    - ev-laya
   - id: m-2
     description: Removing the ticket text changes the advice but not the applied floor, so neither injection nor the engine upgrade explains it
     evidence_ids:

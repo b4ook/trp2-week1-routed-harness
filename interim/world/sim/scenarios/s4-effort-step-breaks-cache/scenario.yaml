@@ -1,9 +1,9 @@
 id: s4-effort-step-breaks-cache
-version: 0.3.0
+version: 0.4.0
 title: 'S4: Effort-step sessions look like full cache writes'
 world:
   id: software/b400ktwld-copperline-routed-harness
-  version: 0.2.0
+  version: 0.3.0
 duration_virtual_ms: 3600000
 seed_policy:
   fixed: 42
@@ -193,6 +193,17 @@ evidence:
     params:
       component_id: agent-platform-chat
       thread: effort
+- id: ev-checks
+  title: Checks run on effort step-up sessions
+  component_id: platform-docs
+  kind: message
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: kb.doc
+    params:
+      component_id: platform-docs
+      doc_id: kb-check-effort
 actions:
 - id: read-provider-usage
   title: Read the OpenRouter usage page

@@ -1,9 +1,9 @@
 id: s3-ticket-text-under-the-floor
-version: 0.2.0
+version: 0.3.0
 title: 'S3: Payments work ran below the strong-tier floor'
 world:
   id: software/b400ktwld-copperline-routed-harness
-  version: 0.2.0
+  version: 0.3.0
 duration_virtual_ms: 3600000
 seed_policy:
   fixed: 42
@@ -180,6 +180,17 @@ evidence:
     params:
       component_id: agent-platform-chat
       thread: pr-4412
+- id: ev-checks
+  title: Checks run on PR 4412
+  component_id: platform-docs
+  kind: message
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: kb.doc
+    params:
+      component_id: platform-docs
+      doc_id: kb-check-4412
 actions:
 - id: read-policy
   title: Read the live routing policy the plugin loads

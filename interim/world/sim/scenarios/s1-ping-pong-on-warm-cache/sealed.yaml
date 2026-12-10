@@ -19,6 +19,12 @@ answer_key:
     - ev-trace
     - ev-kb-caching
     - ev-pi-notes
+  - id: m-0
+    description: The latency incident closed before the switching turns and an older-engine replay gives the same advice, so neither decoy is in the switches
+    evidence_ids:
+    - ev-checks
+    - ev-provider-status
+    - ev-laya
   - id: m-2
     description: Policy step rules fire with zero dwell between them while engine advice says stay, so the engine upgrade is not the driver
     evidence_ids:

@@ -16,6 +16,12 @@ answer_key:
     evidence_ids:
     - ev-meter-cached
     - ev-trace
+  - id: m-0
+    description: Most zero-cache sessions never compacted and the price change touches only the cheap rows, so neither decoy explains the drift
+    evidence_ids:
+    - ev-checks
+    - ev-kb-caching
+    - ev-pricing
   - id: m-2
     description: The account notice changed the default response shape; the provider still bills cache reads
     evidence_ids:

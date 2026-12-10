@@ -16,6 +16,12 @@ answer_key:
     evidence_ids:
     - ev-trace
     - ev-meter-cached
+  - id: m-0
+    description: Most zero-cache turns had no effort change and short gaps, and the runners were healthy, so neither decoy explains every turn
+    evidence_ids:
+    - ev-checks
+    - ev-runners
+    - ev-kb-caching
   - id: m-2
     description: The account notice changed the default response shape and the reader never pinned one
     evidence_ids:

@@ -2,7 +2,30 @@
 
 Admission results from Sim Hours "Import & check" (project assignment `affffb83-53dd-4ce0-b6fb-3ee1252be91c`), 9 Dec 2026; S1 re-checked 10 Dec 2026. The files exactly as loaded are in `interim/world/sim/`: the world in `world.json`, and each scenario's `scenario.yaml`, `sealed.yaml` and `rubric.yaml`. The `.md` drafts in `interim/world/` are the human-readable versions.
 
-## Current versions (10 Dec 2026, for resubmission)
+## Current versions (10 Dec 2026, second resubmission pass)
+
+World `software/b400ktwld-copperline-routed-harness` v0.3.0 (`sha256:737c3549…`): compiles, in domain `software`, observed through `route-traces`, 7 of 6 components.  Project checklist: **green** (4 of 4 admitted, 19:16 UTC).
+
+| Scenario | Version | Result | Report |
+|---|---|---|---|
+| S1 Ping-pong switching on a warm session | 0.4.0 (`sha256:40565773…`) | **admitted**, all six checks | `01a26162-2ef8-…` |
+| S2 Reported usage stops matching the router's cost estimates | 0.4.0 (`sha256:20282697…`) | **admitted**, all six checks | `01a26162-31aa-…` |
+| S3 Payments work ran below the strong-tier floor | 0.3.0 (`sha256:1c79954d…`) | **admitted**, all six checks | `01a26162-840c-…` |
+| S4 Effort-step sessions look like full cache writes | 0.4.0 (`sha256:3e45dca0…`) | **admitted**, all six checks | `01a26162-8937-…` |
+
+### What changed after the attempt-1 regrade (rubric v3)
+
+The regrade said the evidence that rules out each decoy was implicit or weakly documented. World v0.3.0 adds a "checks run" note per scenario (`kb-check-7f3a`, `kb-check-drift`, `kb-check-4412`, `kb-check-effort`), which the solver reads as evidence `ev-checks`:
+- **S1:** the DeepSeek latency incident closed at 10:30, the switching turns ran 11:12-11:41 with normal latency, and a replay on Laya 0.3.1 gives the same advice. Every switch carries a policy rule, not engine advice.
+- **S2:** 171 of 212 zero-cache sessions never compacted, and turning compaction off on a test session leaves the reading at 0. The drift is on Sonnet rows, and the DeepSeek price change moves DeepSeek rows by under 2%.
+- **S3:** replays on Laya 0.3.1 and without the ticket text both leave `floor_applied` at 0. The validator shows the floor value is still 3.
+- **S4:** 1,692 of 1,904 zero-cache turns had no effort change, and only 61 had a gap over the 5-minute TTL. The runners were healthy.
+
+Each sealed half adds milestone `m-0` ("decoys ruled out"), citing `ev-checks` and both decoys. The reference trail reads it and cites it.
+
+The pass before it (world 0.2.0, admitted 09:13-09:17) is below.
+
+## Previous pass (10 Dec 2026, morning)
 
 World `software/b400ktwld-copperline-routed-harness` v0.2.0 (`sha256:4ceac068…`): compiles, in domain `software`, observed through `route-traces`, 7 of 6 components. Project checklist: **green** (4 of 4 admitted).
 
