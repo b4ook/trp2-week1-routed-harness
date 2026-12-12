@@ -4,10 +4,11 @@ What this submission does not do, or has not shown yet. Each line says what woul
 
 ## Not yet run
 
-- **No benchmark runs yet.** A, B and Best have not run on the held-out tasks, so RESULTS.md holds no numbers. The runner is installed and checked on the VPS (see README, "Where it runs"); the held-out ids were not in hand before the deadline, so `runs/heldout-ids.txt` is still empty and no run was started. Closing it needs the ids, then `scripts/run-config.sh` A, B and Best on the VPS.
+- **The held-out comparison is not usable.** 17 held-out trials ran (RESULTS.md), but only one reached a working model and none passed. The free tiers ran out (OpenRouter 50 calls a day, used up by one A trial) or were overloaded (Gemini 503/429), and Mistral's free plan no longer covers the API. Closing it needs a model budget that covers about 50 calls per task × 3 configurations × 5 tasks, from two providers, or several days of free quota.
+- **B and Best never ran on the Gemini + Mistral pair.** The code, policy and runner support it (`policy/routing-policy.json`, `harbor_ext/keyed_pi.py`), but the Mistral key needs billing.
 - **One tuning trial only.** A single Best trial on a non-held-out task (`runs/tuning/Best-tuning-smoke/`, SWE-rebench `BerriAI__litellm-14715`) shows the plugin loaded inside Harbor (`plugin_loaded`, Pi 1.8.0, engine `rules`) and the adapter's `install()` working in a container. It produced no usable model output: every call to the free Gemma endpoint returned HTTP 429 (FAILURES.md), so it says nothing about cost or pass rate.
-- **Provider errors do not trigger a switch.** On a 429 the policy retries the same model (`no_switch:retry`) instead of stepping to another allowed model, so a rate-limited cheap model ends the task. Closing it needs a policy rule for provider errors, and it should be priced like any other switch.
-- **Free-tier limits.** 50 requests a day on the free models is fewer than one task of A, B and Best each on most SWE-rebench tasks need. The held-out set may need to be small, or run over several days, or with credit added.
+- **Provider errors do not trigger a switch.** On a 429 the policy retries the same model (`no_switch:retry`) instead of stepping to another allowed model, so a rate-limited cheap model ends the task. Seen in all 5 held-out Best trials. Closing it needs a policy rule for provider errors, and it should be priced like any other switch.
+- **Free-tier limits.** Confirmed: one A trial used 48 of OpenRouter's 50 free calls for the day.
 
 ## Assumptions not checked against the provider
 

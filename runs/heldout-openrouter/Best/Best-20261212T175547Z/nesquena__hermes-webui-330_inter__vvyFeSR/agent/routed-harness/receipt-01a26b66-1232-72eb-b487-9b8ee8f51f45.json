@@ -1,0 +1,21 @@
+{
+  "calls": 4,
+  "switches": 0,
+  "model_mix": {
+    "google/gemma-4-26b-a4b-it:free": {
+      "calls": 4,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0
+    }
+  },
+  "cost_usd": {
+    "cached_input": 0,
+    "uncached_input": 0,
+    "output": 0,
+    "total": 0
+  },
+  "cache_hit_rate": null,
+  "estimated_cost_if_pinned_to_a_usd": 0,
+  "estimate_note": "Estimate: the same token counts priced at configuration A's model. A pinned run would have a different cache pattern and a different number of calls."
+}
