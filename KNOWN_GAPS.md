@@ -4,9 +4,9 @@ What this submission does not do, or has not shown yet. Each line says what woul
 
 ## Not yet run
 
-- **No benchmark runs yet.** A, B and Best have not run on the held-out tasks, so RESULTS.md holds no numbers. Closing it needs the held-out ids and runs with an OpenRouter key on my own machine (`scripts/run-config.sh`).
-- **No Harbor trace yet.** The plugin is shown loading and routing in Pi 1.8.0 against a local mock of OpenRouter (`traces/selftest-mock/`), not inside a Harbor trial. The first Best trial's `plugin_loaded` record will close this.
-- **Harbor adapter untested in a trial.** `harbor_ext/routed_pi.py` imports cleanly under Harbor 0.28.0, but its `install()` has not run in a container yet.
+- **No benchmark runs yet.** A, B and Best have not run on the held-out tasks, so RESULTS.md holds no numbers. The runner is installed and checked on the VPS (see README, "Where it runs"); the held-out ids were not in hand before the deadline, so `runs/heldout-ids.txt` is still empty and no run was started. Closing it needs the ids, then `scripts/run-config.sh` A, B and Best on the VPS.
+- **One tuning trial only.** A single Best trial on a non-held-out task (`runs/tuning/Best-tuning-smoke/`, SWE-rebench `BerriAI__litellm-14715`) shows the plugin loaded inside Harbor (`plugin_loaded`, Pi 1.8.0, engine `rules`) and the adapter's `install()` working in a container. It produced no usable model output: every call to the free Gemma endpoint returned HTTP 429 (FAILURES.md), so it says nothing about cost or pass rate.
+- **Provider errors do not trigger a switch.** On a 429 the policy retries the same model (`no_switch:retry`) instead of stepping to another allowed model, so a rate-limited cheap model ends the task. Closing it needs a policy rule for provider errors, and it should be priced like any other switch.
 - **Free-tier limits.** 50 requests a day on the free models is fewer than one task of A, B and Best each on most SWE-rebench tasks need. The held-out set may need to be small, or run over several days, or with credit added.
 
 ## Assumptions not checked against the provider
@@ -18,7 +18,7 @@ What this submission does not do, or has not shown yet. Each line says what woul
 
 ## Design limits
 
-- **Laya not used.** The interim design named Laya (a local decision model) as one engine. The final ships two engines without any LLM, `rules` and `logistic`, because there was no time to run Laya as a sidecar. The engine interface is the same, so a Laya engine can be added without a policy change.
+- **Laya added late, and not reached from inside a Harbor trial.** The `laya` engine was added on the last day. It is unit-tested against a stand-in server, and the sidecar answers on the VPS (`traces/laya-probe/`). In the one Best trial with `ROUTED_ENGINE=laya` (`runs/tuning/Best-laya-tuning/`) every Laya call from the agent timed out and the engine fell back to `rules` as designed; the sidecar's log shows no request arriving, while a `curl` from the same container as root did reach it. So Harbor's agent-side network rules most likely drop the call even with `--allow-agent-host 172.17.0.1`; this is not confirmed. `rules` stays the engine named as best. Its tier criteria are plain-language descriptions, not fitted on labelled sessions, and its answers on our tasks are uncalibrated.
 - **Hand-set weights.** The logistic engine's weights are set by hand, not fitted. With run data they can be fitted with `scripts/replay.ts` style replays.
 - **Policy file is JSON, not YAML.** The interim said `routing-policy.yaml`. JSON keeps the plugin free of dependencies.
 - **Test detection is by pattern.** Failing and passing test runs are recognised from the command and its output (pytest, npm test and the like). An unusual test runner looks like an ordinary command.

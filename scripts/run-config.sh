@@ -27,10 +27,18 @@ case "$CONFIG" in
 		export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"
 		# ROUTED_TAKEOVER selects openrouter/routed-auto inside Pi, so Harbor only sees a catalog model.
 		AGENT=(-a harbor_ext.routed_pi:RoutedPi --ak "version=$PI_VERSION" -m "$STRONG" --ae ROUTED_TAKEOVER=1 --ae "ROUTED_ENGINE=${ROUTED_ENGINE:-rules}")
+		if [ "${ROUTED_ENGINE:-rules}" = laya ]; then
+			# The Laya sidecar runs on the host (scripts/laya-sidecar.sh), bound to the Docker bridge address.
+			LAYA_URL="${LAYA_URL:-http://172.17.0.1:8765}"
+			LAYA_HOST_ADDR="$(echo "$LAYA_URL" | sed -E 's#^https?://([^:/]+).*#\1#')"
+			AGENT+=(--ae "LAYA_URL=$LAYA_URL" --allow-agent-host "$LAYA_HOST_ADDR")
+		fi
 		;;
 	*) echo "unknown config $CONFIG"; exit 1 ;;
 esac
 mkdir -p "$ROOT/runs/$CONFIG"
 # One trial at a time: the free tier allows about 20 requests a minute.
-harbor run -d "$DATASET" "${INCLUDE[@]}" "${AGENT[@]}" -n "${N_CONCURRENT:-1}" -o "$ROOT/runs/$CONFIG" --job-name "$JOB"
+# On a shared host, cap each trial's container: HARBOR_LIMITS="--override-cpus 1 --override-memory-mb 4096 --cpus limit --memory limit"
+read -r -a LIMITS <<< "${HARBOR_LIMITS:-}"
+harbor run -y -d "$DATASET" "${INCLUDE[@]}" "${AGENT[@]}" "${LIMITS[@]}" -n "${N_CONCURRENT:-1}" -o "$ROOT/runs/$CONFIG" --job-name "$JOB"
 echo "Done: runs/$CONFIG/$JOB. Next: node scripts/join-outcomes.mjs"

@@ -1,4 +1,2 @@
 __pycache__/
 node_modules/
-runs/*/
-!runs/heldout-ids.txt

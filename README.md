@@ -44,10 +44,33 @@ scripts/run-config.sh Best   # Pi + this plugin
 node scripts/join-outcomes.mjs && node scripts/results.mjs
 ```
 
+## Where it runs
+
+The runner is installed on a Hostinger KVM 2 VPS (Ubuntu 24.04, x86_64, 2 vCPU, 8 GB), self-contained under `/opt/trp2-harness`:
+
+| Path | What it is |
+|---|---|
+| `node/` | Node 22.24 and Pi 1.8.0 (`npm install -g` with the prefix set here, nothing system-wide) |
+| `venv/` | Python 3.12 virtual environment with `harbor==0.28.0`, made with `uv` (`bin/uv`) |
+| `repo/` | This repository, branch `final-build`, cloned with a read-only deploy key |
+| `env.sh` | Puts the above on `PATH` and loads `.env` |
+| `.env` | `OPENROUTER_API_KEY`, mode 600, root only, never committed |
+| `laya-venv/` | Laya 0.6.0 with CPU-only torch, served by the `laya-sidecar` systemd unit on 172.17.0.1:8765 (Docker bridge only, 1 CPU, 2.5 GB cap) |
+
+On 12 Dec 2026 the unit tests (25/25), the next-call check against the mock and the Harbor adapter import all passed there. Trials use the host's Docker, one at a time (`N_CONCURRENT=1`), next to other services on the same machine; nothing listens on a port and no firewall or DNS change was needed.
+
+```bash
+cd /opt/trp2-harness && . ./env.sh && cd repo
+scripts/run-config.sh A   # then B, then Best
+ROUTED_ENGINE=laya scripts/run-config.sh Best   # Best with the Laya engine (start scripts/laya-sidecar.sh first)
+```
+
+Removing it: `rm -rf /opt/trp2-harness`, remove the SWE-rebench images Harbor pulled, and delete the deploy key on GitHub.
+
 ## Checks you can run without a key
 
 ```bash
-npm test                                   # 25 unit tests: policy validation, floors, step-up/down, dwell, payback, engine swap, receipt
+npm test                                   # 27 unit tests: policy validation, floors, step-up/down, dwell, payback, engine swap, Laya engine and its fallback, receipt
 PI_BIN=pi scripts/next-call-check.sh       # Pi + plugin against a local mock of OpenRouter: does each decision reach its own call?
 node --experimental-strip-types scripts/replay.ts traces/selftest-mock/decisions.jsonl [policy.json] [engine]
 ```
@@ -58,7 +81,8 @@ node --experimental-strip-types scripts/replay.ts traces/selftest-mock/decisions
 |---|---|
 | `src/index.ts` | Extension entry: the virtual model `openrouter/routed-auto`, event handlers, `/route` |
 | `src/decide.ts` | The policy applied to an engine's advice (pure function, replayable) |
-| `src/engines/` | Two decision engines, `rules` and `logistic`, neither calls an LLM |
+| `src/engines/` | Three decision engines behind one interface: `rules` and `logistic` (no LLM), and `laya` (local Laya 0.6.0 sidecar, falls back to `rules`) |
+| `scripts/laya-sidecar.sh` | Starts `laya-serve` as a capped systemd unit bound to the Docker bridge, for `ROUTED_ENGINE=laya` |
 | `src/cost.ts` | Switch pricing before, reported cost after |
 | `src/features.ts` | Run signals read from the conversation |
 | `src/subtask.ts` | The `routed_subtask` tool: second-level routing with a written spec |
@@ -70,4 +94,4 @@ node --experimental-strip-types scripts/replay.ts traces/selftest-mock/decisions
 
 ## Credit
 
-The virtual-model routing pattern follows Pi's own example `examples/extensions/jev-router.ts`, and the sub-task process handling follows `examples/extensions/subagent/`, both shipped with Pi 1.8.0 under the MIT licence. No code was copied from another routing project; Laya and Jev are not used (see KNOWN_GAPS.md).
+The virtual-model routing pattern follows Pi's own example `examples/extensions/jev-router.ts`, and the sub-task process handling follows `examples/extensions/subagent/`, both shipped with Pi 1.8.0 under the MIT licence. No code was copied from another routing project. The `laya` engine calls Laya (pip `laya[serve]==0.6.0`, Apache-2.0, by Embedding Space) over its HTTP API; no Laya code is copied. Jev is not used (no access).

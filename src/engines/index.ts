@@ -1,8 +1,9 @@
+import { layaEngine } from "./laya.ts";
 import { logisticEngine } from "./logistic.ts";
 import { rulesEngine } from "./rules.ts";
 import type { Engine } from "./types.ts";
 
-export const ENGINES: Record<string, Engine> = { rules: rulesEngine, logistic: logisticEngine };
+export const ENGINES: Record<string, Engine> = { rules: rulesEngine, logistic: logisticEngine, laya: layaEngine };
 
 export function engineByName(name: string): Engine {
 	const engine = ENGINES[name];

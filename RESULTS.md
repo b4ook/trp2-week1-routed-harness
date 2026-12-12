@@ -1,6 +1,6 @@
 # Results
 
-**No runs yet.** This file is filled only from `runs/summary.jsonl`, which `scripts/join-outcomes.mjs` builds from each trial's `result.json`. Every number here must point to a run file or trace.
+**No held-out runs yet.** The held-out ids were not available, so no A, B or Best run on them exists. The one tuning trial in `runs/tuning/` is excluded from this file by the rules. This file is filled only from `runs/summary.jsonl`, which `scripts/join-outcomes.mjs` builds from each trial's `result.json`. Every number here must point to a run file or trace.
 
 ## How the numbers are made
 

@@ -191,13 +191,13 @@ test("cost ceiling: at the ceiling, the cheapest tier is used", () => {
 	assert.equal(d.rule, "cost_ceiling");
 });
 
-test("engines: both engines run without an LLM and swap with no policy change", () => {
+test("engines: the no-LLM engines run without an LLM and swap with no policy change", () => {
 	const msgs = session("Fix the build", [
 		{ cmd: "make", out: "error", error: true },
 		{ cmd: "make", out: "error", error: true },
 	]);
 	const features = computeFeatures(msgs, 6);
-	for (const name of Object.keys(ENGINES)) {
+	for (const name of ["rules", "logistic"]) {
 		const engine = ENGINES[name];
 		assert.equal(engine.usesLlm, false);
 		const advice = engine.suggest({ features, currentTier: 1, minTier: 1, maxTier: 3 }) as never;
@@ -271,3 +271,66 @@ test("router: ROUTED_HARNESS=off pins the model", async () => {
 
 // Keep the type import used.
 export type _P = Policy;
+
+// Laya engine against a local stand-in for `laya-serve` (same /v1/systemone response shape).
+async function withFakeLaya(answer: unknown, status: number, fn: (url: string) => Promise<void>) {
+	const { createServer } = await import("node:http");
+	const server = createServer((req, res) => {
+		let body = "";
+		req.on("data", (c) => (body += c));
+		req.on("end", () => {
+			const q = JSON.parse(body);
+			assert.ok(q.state.startsWith("Task: "), "Laya reads the task and session signals");
+			assert.deepEqual(Object.keys(q.questions.tier.criteria), ["tier_1", "tier_2", "tier_3"]);
+			res.writeHead(status, { "content-type": "application/json" });
+			res.end(JSON.stringify(answer));
+		});
+	});
+	await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
+	const { port } = server.address() as { port: number };
+	const before = process.env.LAYA_URL;
+	process.env.LAYA_URL = `http://127.0.0.1:${port}`;
+	try {
+		await fn(process.env.LAYA_URL);
+	} finally {
+		process.env.LAYA_URL = before;
+		if (before === undefined) delete process.env.LAYA_URL;
+		server.close();
+	}
+}
+
+test("laya: its choice becomes the advice, and floors still apply after it", async () => {
+	const msgs = session("Fix rounding in payments/ledger.py", []);
+	const features = computeFeatures(msgs, 6);
+	await withFakeLaya({ answers: { tier: { choice: "tier_1", x_jev_confidence: 0.81, abstain: false, route: "auto" } } }, 200, async () => {
+		const advice = await ENGINES.laya.suggest({ features, currentTier: 2, minTier: 1, maxTier: 3 });
+		assert.equal(advice.engine, "laya");
+		assert.equal(advice.tier, 1);
+		assert.equal(advice.confidence, 0.81);
+		const d = decide({ ...input(msgs, state({ tier: 2 })), advice, first: true });
+		assert.equal(d.tier, 2, "the payments floor holds whatever Laya says");
+		assert.equal(d.floor.applied, true);
+	});
+});
+
+test("laya: an abstain, an error or no sidecar falls back to the rules engine and says so", async () => {
+	const msgs = session("Fix the build", []);
+	const features = computeFeatures(msgs, 6);
+	const inp = { features, currentTier: 2, minTier: 1, maxTier: 3 };
+	await withFakeLaya({ answers: { tier: { choice: "tier_3", abstain: true, route: "review" } } }, 200, async () => {
+		const a = await ENGINES.laya.suggest(inp);
+		assert.equal(a.detail?.laya_fallback, "abstained");
+		assert.equal(a.tier, (await ENGINES.rules.suggest(inp)).tier);
+	});
+	await withFakeLaya({ detail: "busy" }, 503, async () => {
+		assert.equal((await ENGINES.laya.suggest(inp)).detail?.laya_fallback, "answered HTTP 503");
+	});
+	const before = process.env.LAYA_URL;
+	process.env.LAYA_URL = "http://127.0.0.1:9";
+	try {
+		assert.equal((await ENGINES.laya.suggest(inp)).detail?.laya_fallback, "was unreachable");
+	} finally {
+		if (before === undefined) delete process.env.LAYA_URL;
+		else process.env.LAYA_URL = before;
+	}
+});
