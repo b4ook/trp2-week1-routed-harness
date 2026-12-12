@@ -1,0 +1,27 @@
+{
+  "calls": 4,
+  "switches": 1,
+  "model_mix": {
+    "google/gemma-4-26b-a4b-it:free": {
+      "calls": 2,
+      "input_tokens": 2600,
+      "output_tokens": 100,
+      "cost_usd": 0.0001719
+    },
+    "nvidia/nemotron-3-ultra-550b-a55b:free": {
+      "calls": 2,
+      "input_tokens": 3400,
+      "output_tokens": 100,
+      "cost_usd": 0.000768
+    }
+  },
+  "cost_usd": {
+    "cached_input": 0.0001779,
+    "uncached_input": 0.000495,
+    "output": 0.000267,
+    "total": 0.0009399
+  },
+  "cache_hit_rate": 0.65,
+  "estimated_cost_if_pinned_to_a_usd": 0.001974,
+  "estimate_note": "Estimate: the same token counts priced at configuration A's model. A pinned run would have a different cache pattern and a different number of calls."
+}

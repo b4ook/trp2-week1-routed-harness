@@ -1,1 +1,73 @@
-# trp2-week1-routed-harness
+# routed-harness
+
+A [Pi](https://www.npmjs.com/package/@earendil-works/pi-coding-agent) extension that routes each LLM call of a coding session between the models a written policy allows, prices every switch before it makes it, and logs every decision as JSONL. TRP2 Week 1 final, "Routed Harness".
+
+## Versions
+
+| Part | Version |
+|---|---|
+| Pi (`@earendil-works/pi-coding-agent`) | 1.8.0 (pinned in `scripts/run-config.sh` with `--ak version=1.8.0`) |
+| Harbor | 0.28.0 |
+| Harbor adapter | A and B: Harbor's stock `pi` adapter. Best: `harbor_ext.routed_pi:RoutedPi`, a subclass of the stock adapter that copies this plugin into Pi's extension folders |
+| Node | 22.6 or later (the tests use `--experimental-strip-types`) |
+| Policy | `policy/routing-policy.json`, version 1.0.0 |
+
+## Install
+
+```bash
+git clone https://github.com/b4ook/trp2-week1-routed-harness
+cd trp2-week1-routed-harness
+npm install -g @earendil-works/pi-coding-agent@1.8.0
+pi install ./            # or: pi -e ./src/index.ts
+```
+
+The plugin has no npm dependencies of its own. It uses only Node built-ins and the packages Pi provides to extensions (`typebox` for the sub-task tool's schema).
+
+## Run
+
+Interactively, with routing:
+
+```bash
+export OPENROUTER_API_KEY=...        # your own key, in your own shell
+pi --provider openrouter --model routed-auto
+```
+
+Inside Pi: `/route` explains the last five decisions, `/route receipt` prints the task receipt, `/route off` pins the model, `/route on` resumes routing. `ROUTED_HARNESS=off` starts with routing off.
+
+On the benchmark, one configuration at a time (ids in `runs/heldout-ids.txt`):
+
+```bash
+pip install harbor==0.28.0
+scripts/run-config.sh A      # stock Pi, strong model
+scripts/run-config.sh B      # stock Pi, cheap model
+scripts/run-config.sh Best   # Pi + this plugin
+node scripts/join-outcomes.mjs && node scripts/results.mjs
+```
+
+## Checks you can run without a key
+
+```bash
+npm test                                   # 25 unit tests: policy validation, floors, step-up/down, dwell, payback, engine swap, receipt
+PI_BIN=pi scripts/next-call-check.sh       # Pi + plugin against a local mock of OpenRouter: does each decision reach its own call?
+node --experimental-strip-types scripts/replay.ts traces/selftest-mock/decisions.jsonl [policy.json] [engine]
+```
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `src/index.ts` | Extension entry: the virtual model `openrouter/routed-auto`, event handlers, `/route` |
+| `src/decide.ts` | The policy applied to an engine's advice (pure function, replayable) |
+| `src/engines/` | Two decision engines, `rules` and `logistic`, neither calls an LLM |
+| `src/cost.ts` | Switch pricing before, reported cost after |
+| `src/features.ts` | Run signals read from the conversation |
+| `src/subtask.ts` | The `routed_subtask` tool: second-level routing with a written spec |
+| `src/trace.ts`, `src/explain.ts` | JSONL traces, `/route` text and the receipt |
+| `policy/` | The policy file. `POLICY.md` explains it |
+| `harbor_ext/routed_pi.py` | Harbor agent for the Best configuration |
+| `scripts/` | Run, join, results, replay and next-call scripts |
+| `runs/`, `traces/` | Run outputs and decision traces |
+
+## Credit
+
+The virtual-model routing pattern follows Pi's own example `examples/extensions/jev-router.ts`, and the sub-task process handling follows `examples/extensions/subagent/`, both shipped with Pi 1.8.0 under the MIT licence. No code was copied from another routing project; Laya and Jev are not used (see KNOWN_GAPS.md).
