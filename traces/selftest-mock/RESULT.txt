@@ -1,0 +1,6 @@
+call 1: decided google/gemma-4-26b-a4b-it:free (engine:rules) -> sent google/gemma-4-26b-a4b-it:free OK
+call 2: decided google/gemma-4-26b-a4b-it:free (stay) -> sent google/gemma-4-26b-a4b-it:free OK
+call 3: decided nvidia/nemotron-3-ultra-550b-a55b:free (step_up:failed_commands) -> sent nvidia/nemotron-3-ultra-550b-a55b:free OK
+call 4: decided nvidia/nemotron-3-ultra-550b-a55b:free (no_switch:min_dwell) -> sent nvidia/nemotron-3-ultra-550b-a55b:free OK
+A switch happened during the run.
+PASS: every decision took effect on its own call.

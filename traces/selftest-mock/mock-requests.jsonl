@@ -1,0 +1,4 @@
+{"n":1,"url":"/api/v1/chat/completions","model":"google/gemma-4-26b-a4b-it:free","reasoning":{"effort":"medium"},"messages":2,"session_id":"01a26aef-ba9d-743c-8ae6-0b55899e20f0"}
+{"n":2,"url":"/api/v1/chat/completions","model":"google/gemma-4-26b-a4b-it:free","reasoning":{"effort":"medium"},"messages":4,"session_id":"01a26aef-ba9d-743c-8ae6-0b55899e20f0"}
+{"n":3,"url":"/api/v1/chat/completions","model":"nvidia/nemotron-3-ultra-550b-a55b:free","reasoning":{"effort":"medium"},"messages":6,"session_id":"01a26aef-ba9d-743c-8ae6-0b55899e20f0"}
+{"n":4,"url":"/api/v1/chat/completions","model":"nvidia/nemotron-3-ultra-550b-a55b:free","reasoning":{"effort":"medium"},"messages":8,"session_id":"01a26aef-ba9d-743c-8ae6-0b55899e20f0"}
