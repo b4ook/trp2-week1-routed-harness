@@ -13,10 +13,10 @@ DATASET="${DATASET:-swe-rebench/swe-rebench-leaderboard}"
 PI_VERSION="1.8.0"
 STRONG="openrouter/nvidia/nemotron-3-ultra-550b-a55b:free"
 CHEAP="openrouter/google/gemma-4-26b-a4b-it:free"
-IDS="$ROOT/runs/heldout-ids.txt"
+IDS="${IDS:-$ROOT/runs/heldout-ids.txt}"
 : "${OPENROUTER_API_KEY:?set OPENROUTER_API_KEY in your shell first}"
 INCLUDE=()
-while read -r id; do [ -n "$id" ] && [ "${id#\#}" = "$id" ] && INCLUDE+=(-i "$id"); done < "$IDS"
+while read -r id; do [ -n "$id" ] && [ "${id#\#}" = "$id" ] && INCLUDE+=(-i "*$id"); done < "$IDS"
 # Never fall through to the whole dataset.
 [ "${#INCLUDE[@]}" -gt 0 ] || { echo "Put the held-out task ids in runs/heldout-ids.txt first."; exit 1; }
 JOB="${CONFIG}-$(date -u +%Y%m%dT%H%M%SZ)"
