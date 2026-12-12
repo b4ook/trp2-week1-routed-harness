@@ -17,8 +17,39 @@ function pricedAt(modelId, input, cached, output) {
 	const p = price[modelId];
 	if (!p) return null;
 	const perIn = p.price_per_mtok.input / 1e6;
-	return (input - cached) * perIn + cached * perIn * p.cache_read_multiplier + (output * p.price_per_mtok.output) / 1e6;
+	const cachedInputUsd = cached * perIn * p.cache_read_multiplier;
+	const uncachedInputUsd = (input - cached) * perIn;
+	const outputUsd = (output * p.price_per_mtok.output) / 1e6;
+	return { cachedInputUsd, uncachedInputUsd, outputUsd, totalUsd: cachedInputUsd + uncachedInputUsd + outputUsd };
 }
+
+// Per-call latencies for stock Pi (A, B): Pi's JSON event stream in the agent logs carries each
+// assistant message with its durationMs. Scans every *.jsonl / *.txt under <trial>/agent.
+function piCallLatencies(agentDir) {
+	const out = [];
+	const walk = (d) => {
+		for (const f of existsSync(d) ? readdirSync(d) : []) {
+			const p = join(d, f);
+			if (statSync(p).isDirectory()) { if (f !== "routed-harness") walk(p); continue; }
+			if (!/\.(jsonl|txt|json)$/.test(f)) continue;
+			for (const line of readFileSync(p, "utf8").split("\n")) {
+				if (!line.startsWith("{")) continue;
+				try {
+					const e = JSON.parse(line);
+					const m = e.type === "message_end" ? e.message : null;
+					if (m?.role === "assistant" && typeof m.durationMs === "number") out.push(m.durationMs);
+				} catch {}
+			}
+		}
+	};
+	walk(agentDir);
+	return out;
+}
+const median = (xs) => {
+	if (!xs.length) return null;
+	const s = [...xs].sort((a, b) => a - b);
+	return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
+};
 
 for (const config of dirs(join(ROOT, "runs"))) {
 	for (const job of dirs(join(ROOT, "runs", config))) {
@@ -42,14 +73,20 @@ for (const config of dirs(join(ROOT, "runs"))) {
 				cached_tokens: a.n_cache_tokens ?? null,
 				output_tokens: a.n_output_tokens ?? null,
 				harbor_cost_usd: a.cost_usd ?? null,
+				wall_clock_s: r.started_at && r.finished_at ? (Date.parse(r.finished_at) - Date.parse(r.started_at)) / 1000 : null,
 				source: relative(ROOT, resultFile),
 			};
 			const traceFile = join(tdir, "agent", "routed-harness", "decisions.jsonl");
 			if (existsSync(traceFile)) {
 				const lines = readFileSync(traceFile, "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l));
 				const usage = lines.filter((l) => l.type === "usage");
-				row.priced_usd = usage.reduce((s, u) => s + (u.priced_at_policy?.totalUsd ?? 0), 0);
+				const sum = (k) => usage.reduce((s, u) => s + (u.priced_at_policy?.[k] ?? 0), 0);
+				row.priced_usd = sum("totalUsd");
+				row.cached_input_usd = sum("cachedInputUsd");
+				row.uncached_input_usd = sum("uncachedInputUsd");
+				row.output_usd = sum("outputUsd");
 				row.calls = usage.length;
+				row.median_call_latency_ms = median(usage.map((u) => u.latency_ms).filter((x) => typeof x === "number"));
 				row.switches = lines.filter((l) => l.type === "decision" && l.switched).length;
 				row.plugin_loaded = lines.some((l) => l.type === "plugin_loaded");
 				row.trace = `traces/${config}/${r.task_name}.jsonl`;
@@ -59,7 +96,15 @@ for (const config of dirs(join(ROOT, "runs"))) {
 			} else if (row.input_tokens !== null) {
 				// Stock Pi runs (A, B): one model, priced from Harbor's token totals.
 				const model = config === "A" ? policy.pinned_model_when_off : policy.tiers[0].model;
-				row.priced_usd = pricedAt(model, row.input_tokens, row.cached_tokens ?? 0, row.output_tokens ?? 0);
+				const pr = pricedAt(model, row.input_tokens, row.cached_tokens ?? 0, row.output_tokens ?? 0);
+				row.priced_usd = pr?.totalUsd ?? null;
+				row.cached_input_usd = pr?.cachedInputUsd ?? null;
+				row.uncached_input_usd = pr?.uncachedInputUsd ?? null;
+				row.output_usd = pr?.outputUsd ?? null;
+				row.switches = 0;
+				const lat = piCallLatencies(join(tdir, "agent"));
+				row.calls = lat.length || null;
+				row.median_call_latency_ms = median(lat);
 			}
 			rows.push(row);
 		}
