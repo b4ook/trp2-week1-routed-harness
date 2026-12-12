@@ -15,6 +15,8 @@ What went wrong in my own runs, checked against each observable test in PREDICTI
 
 - **Rate-limited cheap model ended the task.** In `runs/tuning/Best-tuning-smoke/` (SWE-rebench `BerriAI__litellm-14715`, 12 Dec 17:23 to 17:26 UTC) the first decision chose the cheap tier (`engine:rules`, Gemma 4 26B free). OpenRouter answered HTTP 429 four times, "temporarily rate-limited upstream" from the shared Google AI Studio pool, and the plugin retried the same model each time (`no_switch:retry`). No tokens were produced and the verifier scored 0. No interim scenario predicted a provider outage, so this matches none of S1 to S4; it is a gap in the policy (KNOWN_GAPS.md).
 
+- **Laya unreachable from the agent in Harbor.** In `runs/tuning/Best-laya-tuning/` (same task, `ROUTED_ENGINE=laya`) all four decisions record `laya_fallback: "timed out"` and used the rules engine's advice; the cheap model then hit the same 429s. The fallback worked as designed; the cause of the timeout is in KNOWN_GAPS.md.
+
 ## Other failures found while building
 
 - First end-to-end try hung: Pi in print mode waited on an open stdin. Fixed by running with `< /dev/null`, as Harbor's adapter does.
