@@ -51,7 +51,8 @@ const median = (xs) => {
 	return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
 };
 
-for (const config of dirs(join(ROOT, "runs"))) {
+// Only the three held-out configurations; runs/tuning/ never reaches RESULTS.md.
+for (const config of dirs(join(ROOT, "runs")).filter((c) => ["A", "B", "Best"].includes(c))) {
 	for (const job of dirs(join(ROOT, "runs", config))) {
 		for (const trial of dirs(join(ROOT, "runs", config, job))) {
 			const tdir = join(ROOT, "runs", config, job, trial);

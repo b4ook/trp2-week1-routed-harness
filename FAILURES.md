@@ -11,6 +11,10 @@ What went wrong in my own runs, checked against each observable test in PREDICTI
 | S2/S4 (Sim Hours): parsed cached tokens 0 while raw usage shows more | 0.10 | not checked yet: compare `usage.cached_tokens` with `raw_usage` in each record | |
 | S1 (Sim Hours): logged `min_dwell_turns` 0 or missing | 0.05 | not checked yet; the loader rejects a missing field, and every decision logs the value | |
 
+## Failures in the tuning trial (not a held-out run)
+
+- **Rate-limited cheap model ended the task.** In `runs/tuning/Best-tuning-smoke/` (SWE-rebench `BerriAI__litellm-14715`, 12 Dec 17:23 to 17:26 UTC) the first decision chose the cheap tier (`engine:rules`, Gemma 4 26B free). OpenRouter answered HTTP 429 four times, "temporarily rate-limited upstream" from the shared Google AI Studio pool, and the plugin retried the same model each time (`no_switch:retry`). No tokens were produced and the verifier scored 0. No interim scenario predicted a provider outage, so this matches none of S1 to S4; it is a gap in the policy (KNOWN_GAPS.md).
+
 ## Other failures found while building
 
 - First end-to-end try hung: Pi in print mode waited on an open stdin. Fixed by running with `< /dev/null`, as Harbor's adapter does.
