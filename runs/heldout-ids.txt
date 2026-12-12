@@ -1,2 +1,7 @@
 # One SWE-rebench task id per line. Lines starting with # are ignored.
-# Fill in from the program's held-out list before the first run.
+# Shared held-out list, committed unchanged (see HELDOUT.md).
+nesquena__hermes-webui-330_interface
+pyinfra-dev__pyinfra-1679_interface
+copier-org__copier-2646
+olofk__fusesoc-776_interface
+sigma67__ytmusicapi-909_interface

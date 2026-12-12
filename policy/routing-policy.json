@@ -1,40 +1,73 @@
 {
-  "version": "1.0.0",
-  "description": "Routing policy for the routed-harness Pi plugin. POLICY.md explains every field in plain words.",
+  "version": "2.0.0",
+  "description": "Routing policy for the routed-harness Pi plugin: Mistral Small (cheap, Mistral API) and Gemini 4 Hydrogen (strong, Google AI Studio), both on free tiers. Reference prices from Pi 1.8.0's model catalog, checked 12 Dec 2026. POLICY.md explains every field.",
   "allowed_models": [
     {
-      "id": "google/gemma-4-26b-a4b-it:free",
-      "provider": "openrouter",
+      "id": "mistral-small-latest",
+      "provider": "mistral",
       "label": "cheap",
-      "price_per_mtok": { "input": 0.09, "output": 0.27 },
-      "cache_read_multiplier": 0.1,
+      "price_per_mtok": {
+        "input": 0.15,
+        "output": 0.6
+      },
+      "cache_read_multiplier": 1.0,
       "cache_write_multiplier": 1.0,
       "cache_ttl_seconds": 300
     },
     {
-      "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
-      "provider": "openrouter",
+      "id": "gemini-4-hydrogen",
+      "provider": "google",
       "label": "strong",
-      "price_per_mtok": { "input": 0.6, "output": 2.4 },
-      "cache_read_multiplier": 0.1,
+      "price_per_mtok": {
+        "input": 1.5,
+        "output": 7.5
+      },
+      "cache_read_multiplier": 0.05,
       "cache_write_multiplier": 1.0,
       "cache_ttl_seconds": 300
     }
   ],
   "tiers": [
-    { "tier": 1, "name": "cheap", "model": "google/gemma-4-26b-a4b-it:free", "thinking": "medium" },
-    { "tier": 2, "name": "strong", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "thinking": "medium" },
-    { "tier": 3, "name": "strong-high", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "thinking": "high" }
+    {
+      "tier": 1,
+      "name": "cheap",
+      "model": "mistral-small-latest",
+      "thinking": "medium"
+    },
+    {
+      "tier": 2,
+      "name": "strong",
+      "model": "gemini-4-hydrogen",
+      "thinking": "medium"
+    },
+    {
+      "tier": 3,
+      "name": "strong-high",
+      "model": "gemini-4-hydrogen",
+      "thinking": "high"
+    }
   ],
   "start_tier": 2,
-  "pinned_model_when_off": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "pinned_model_when_off": "gemini-4-hydrogen",
   "cost_ceiling_usd_per_task": 0.5,
   "latency_target_ms": 30000,
   "sensitive_paths": [
-    { "pattern": "payments/", "min_tier": 2 },
-    { "pattern": "auth/", "min_tier": 2 },
-    { "pattern": "ledger/", "min_tier": 2 },
-    { "pattern": "migrations/", "min_tier": 2 }
+    {
+      "pattern": "payments/",
+      "min_tier": 2
+    },
+    {
+      "pattern": "auth/",
+      "min_tier": 2
+    },
+    {
+      "pattern": "ledger/",
+      "min_tier": 2
+    },
+    {
+      "pattern": "migrations/",
+      "min_tier": 2
+    }
   ],
   "step_up": {
     "failed_commands_in_window": 2,

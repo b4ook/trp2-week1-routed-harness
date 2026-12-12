@@ -1,0 +1,40 @@
+{
+    "schema_version": 1,
+    "id": "995c1279-8a27-44e2-b55a-95710f2e22ba",
+    "started_at": "2026-12-12T18:01:41.627252",
+    "updated_at": "2026-12-12T18:02:38.611479",
+    "finished_at": "2026-12-12T18:02:38.611479",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "pi__google/gemma-4-26b-a4b-it:free__swe-rebench/swe-rebench-leaderboard": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "copier-org__copier-2646__yBhLYBY"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 0,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 0,
+        "cost_usd": null
+    }
+}

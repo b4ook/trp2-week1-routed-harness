@@ -85,7 +85,7 @@ export async function registerSubtaskTool(pi: any, policy: Policy, router: Route
 		// biome-ignore lint/suspicious/noExplicitAny: Pi extension API
 		async execute(toolCallId: string, params: SubtaskSpec, signal: AbortSignal, _onUpdate: unknown, ctx: any) {
 			const { decision, advice } = await subtaskDecision(policy, router.engineName, params);
-			const args = ["--mode", "json", "-p", "--no-session", "--provider", "openrouter", "--model", decision.model, "--thinking", decision.thinking, specText(params)];
+			const args = ["--mode", "json", "-p", "--no-session", "--provider", policy.allowed_models.find((a) => a.id === decision.model)?.provider ?? "openrouter", "--model", decision.model, "--thinking", decision.thinking, specText(params)];
 			const inv = piInvocation(args);
 			const usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, turns: 0 };
 			let finalText = "";

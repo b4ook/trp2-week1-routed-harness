@@ -8,9 +8,9 @@ A [Pi](https://www.npmjs.com/package/@earendil-works/pi-coding-agent) extension 
 |---|---|
 | Pi (`@earendil-works/pi-coding-agent`) | 1.8.0 (pinned in `scripts/run-config.sh` with `--ak version=1.8.0`) |
 | Harbor | 0.28.0 |
-| Harbor adapter | A and B: Harbor's stock `pi` adapter. Best: `harbor_ext.routed_pi:RoutedPi`, a subclass of the stock adapter that copies this plugin into Pi's extension folders |
+| Harbor adapter | A and B: `harbor_ext.keyed_pi:KeyedPi`, Harbor's stock `pi` adapter with only the model-name parsing and key passing changed so Pi's own `google`/`mistral` providers get their keys (no plugin). Best: `harbor_ext.routed_pi:RoutedPi`, the same plus this plugin copied into Pi's extension folders |
 | Node | 22.6 or later (the tests use `--experimental-strip-types`) |
-| Policy | `policy/routing-policy.json`, version 1.0.0 |
+| Policy | `policy/routing-policy.json` 2.0.0 (Mistral Small cheap, Gemini 4 Hydrogen strong). `policy/routing-policy-openrouter.json` 1.0.0 is the OpenRouter `:free` pair used in the first held-out pass and by the unit tests |
 
 ## Install
 
@@ -28,7 +28,8 @@ The plugin has no npm dependencies of its own. It uses only Node built-ins and t
 Interactively, with routing:
 
 ```bash
-export OPENROUTER_API_KEY=...        # your own key, in your own shell
+export GEMINI_API_KEY=... MISTRAL_API_KEY=...   # your own keys, in your own shell
+export OPENROUTER_API_KEY=...                   # the virtual model is registered under openrouter
 pi --provider openrouter --model routed-auto
 ```
 
@@ -41,6 +42,7 @@ pip install harbor==0.28.0
 scripts/run-config.sh A      # stock Pi, strong model
 scripts/run-config.sh B      # stock Pi, cheap model
 scripts/run-config.sh Best   # Pi + this plugin
+PAIR=openrouter scripts/run-config.sh A   # the earlier OpenRouter :free pair
 node scripts/join-outcomes.mjs && node scripts/results.mjs
 ```
 
@@ -54,7 +56,7 @@ The runner is installed on a Hostinger KVM 2 VPS (Ubuntu 24.04, x86_64, 2 vCPU, 
 | `venv/` | Python 3.12 virtual environment with `harbor==0.28.0`, made with `uv` (`bin/uv`) |
 | `repo/` | This repository, branch `final-build`, cloned with a read-only deploy key |
 | `env.sh` | Puts the above on `PATH` and loads `.env` |
-| `.env` | `OPENROUTER_API_KEY`, mode 600, root only, never committed |
+| `.env` | `OPENROUTER_API_KEY`, `GEMINI_API_KEY`, `MISTRAL_API_KEY`, mode 600, root only, never committed |
 | `laya-venv/` | Laya 0.6.0 with CPU-only torch, served by the `laya-sidecar` systemd unit on 172.17.0.1:8765 (Docker bridge only, 1 CPU, 2.5 GB cap) |
 
 On 12 Dec 2026 the unit tests (25/25), the next-call check against the mock and the Harbor adapter import all passed there. Trials use the host's Docker, one at a time (`N_CONCURRENT=1`), next to other services on the same machine; nothing listens on a port and no firewall or DNS change was needed.
@@ -66,6 +68,10 @@ ROUTED_ENGINE=laya scripts/run-config.sh Best   # Best with the Laya engine (sta
 ```
 
 Removing it: `rm -rf /opt/trp2-harness`, remove the SWE-rebench images Harbor pulled, and delete the deploy key on GitHub.
+
+## Held-out results in one line
+
+17 held-out trials on 12 Dec 2026, 0 passed. 16 were stopped by free-tier limits (OpenRouter's 50 calls a day, Gemini 503/429) before real work, so the runs cannot say whether routing pays. RESULTS.md has the table and the story.
 
 ## Checks you can run without a key
 
@@ -88,9 +94,9 @@ node --experimental-strip-types scripts/replay.ts traces/selftest-mock/decisions
 | `src/subtask.ts` | The `routed_subtask` tool: second-level routing with a written spec |
 | `src/trace.ts`, `src/explain.ts` | JSONL traces, `/route` text and the receipt |
 | `policy/` | The policy file. `POLICY.md` explains it |
-| `harbor_ext/routed_pi.py` | Harbor agent for the Best configuration |
+| `harbor_ext/keyed_pi.py`, `harbor_ext/routed_pi.py` | Harbor agents for A/B and for Best |
 | `scripts/` | Run, join, results, replay and next-call scripts |
-| `runs/`, `traces/` | Run outputs and decision traces |
+| `runs/`, `traces/` | Run outputs and decision traces. Held-out results: RESULTS.md, `runs/summary.jsonl`, `runs/provider-errors.md`. Each trial's Pi transcript (`agent/pi.txt`, `agent/pi/`, `trajectory.json`) stays on the VPS and is not committed |
 
 ## Credit
 

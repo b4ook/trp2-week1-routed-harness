@@ -1,0 +1,361 @@
+=== 2026-12-12T17:44:59Z A nesquena__hermes-webui-330_interface
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:09:11 0:00:00
+swe-rebench/swe-rebench-leaderboard • pi • 
+nvidia/nemotron-3-ultra-550b-a55b:free
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 9m 11s
+Results written to /opt/trp2-harness/repo/runs/A/A-20261212T174459Z/result.json
+Inspect results by running `harbor view /opt/trp2-harness/repo/runs/A`
+Share results by running `harbor upload 
+/opt/trp2-harness/repo/runs/A/A-20261212T174459Z`
+
+Done: runs/A/A-20261212T174459Z. Next: node scripts/join-outcomes.mjs
+=== 2026-12-12T17:54:24Z B nesquena__hermes-webui-330_interface
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:01:12 0:00:00
+swe-rebench/swe-rebench-leaderboard • pi • google/gemma-4-26b-a4b-it:free
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 1m 12s
+Results written to /opt/trp2-harness/repo/runs/B/B-20261212T175424Z/result.json
+Inspect results by running `harbor view /opt/trp2-harness/repo/runs/B`
+Share results by running `harbor upload 
+/opt/trp2-harness/repo/runs/B/B-20261212T175424Z`
+
+Done: runs/B/B-20261212T175424Z. Next: node scripts/join-outcomes.mjs
+=== 2026-12-12T17:55:47Z Best nesquena__hermes-webui-330_interface
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:56 0:00:00
+swe-rebench/swe-rebench-leaderboard • routed-pi • 
+nvidia/nemotron-3-ultra-550b-a55b:free
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 56s
+Results written to 
+/opt/trp2-harness/repo/runs/Best/Best-20261212T175547Z/result.json
+Inspect results by running `harbor view /opt/trp2-harness/repo/runs/Best`
+Share results by running `harbor upload 
+/opt/trp2-harness/repo/runs/Best/Best-20261212T175547Z`
+
+Done: runs/Best/Best-20261212T175547Z. Next: node scripts/join-outcomes.mjs
+=== 2026-12-12T17:56:52Z A pyinfra-dev__pyinfra-1679_interface
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:01:06 0:00:00
+swe-rebench/swe-rebench-leaderboard • pi • 
+nvidia/nemotron-3-ultra-550b-a55b:free
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 1m 7s
+Results written to /opt/trp2-harness/repo/runs/A/A-20261212T175652Z/result.json
+Inspect results by running `harbor view /opt/trp2-harness/repo/runs/A`
+Share results by running `harbor upload 
+/opt/trp2-harness/repo/runs/A/A-20261212T175652Z`
+
+Done: runs/A/A-20261212T175652Z. Next: node scripts/join-outcomes.mjs
+=== 2026-12-12T17:58:09Z B pyinfra-dev__pyinfra-1679_interface
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:52 0:00:00
+swe-rebench/swe-rebench-leaderboard • pi • google/gemma-4-26b-a4b-it:free
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 52s
+Results written to /opt/trp2-harness/repo/runs/B/B-20261212T175809Z/result.json
+Inspect results by running `harbor view /opt/trp2-harness/repo/runs/B`
+Share results by running `harbor upload 
+/opt/trp2-harness/repo/runs/B/B-20261212T175809Z`
+
+Done: runs/B/B-20261212T175809Z. Next: node scripts/join-outcomes.mjs
+=== 2026-12-12T17:59:10Z Best pyinfra-dev__pyinfra-1679_interface
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:53 0:00:00
+swe-rebench/swe-rebench-leaderboard • routed-pi • 
+nvidia/nemotron-3-ultra-550b-a55b:free
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 53s
+Results written to 
+/opt/trp2-harness/repo/runs/Best/Best-20261212T175910Z/result.json
+Inspect results by running `harbor view /opt/trp2-harness/repo/runs/Best`
+Share results by running `harbor upload 
+/opt/trp2-harness/repo/runs/Best/Best-20261212T175910Z`
+
+Done: runs/Best/Best-20261212T175910Z. Next: node scripts/join-outcomes.mjs
+=== 2026-12-12T18:00:11Z A copier-org__copier-2646
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:01:12 0:00:00
+swe-rebench/swe-rebench-leaderboard • pi • 
+nvidia/nemotron-3-ultra-550b-a55b:free
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 1m 12s
+Results written to /opt/trp2-harness/repo/runs/A/A-20261212T180011Z/result.json
+Inspect results by running `harbor view /opt/trp2-harness/repo/runs/A`
+Share results by running `harbor upload 
+/opt/trp2-harness/repo/runs/A/A-20261212T180011Z`
+
+Done: runs/A/A-20261212T180011Z. Next: node scripts/join-outcomes.mjs
+=== 2026-12-12T18:01:33Z B copier-org__copier-2646
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:56 0:00:00
+swe-rebench/swe-rebench-leaderboard • pi • google/gemma-4-26b-a4b-it:free
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 56s
+Results written to /opt/trp2-harness/repo/runs/B/B-20261212T180133Z/result.json
+Inspect results by running `harbor view /opt/trp2-harness/repo/runs/B`
+Share results by running `harbor upload 
+/opt/trp2-harness/repo/runs/B/B-20261212T180133Z`
+
+Done: runs/B/B-20261212T180133Z. Next: node scripts/join-outcomes.mjs
+=== 2026-12-12T18:02:40Z Best copier-org__copier-2646
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:59 0:00:00
+swe-rebench/swe-rebench-leaderboard • routed-pi • 
+nvidia/nemotron-3-ultra-550b-a55b:free
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 59s
+Results written to 
+/opt/trp2-harness/repo/runs/Best/Best-20261212T180240Z/result.json
+Inspect results by running `harbor view /opt/trp2-harness/repo/runs/Best`
+Share results by running `harbor upload 
+/opt/trp2-harness/repo/runs/Best/Best-20261212T180240Z`
+
+Done: runs/Best/Best-20261212T180240Z. Next: node scripts/join-outcomes.mjs
+=== 2026-12-12T18:03:47Z A olofk__fusesoc-776_interface
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:01:08 0:00:00
+swe-rebench/swe-rebench-leaderboard • pi • 
+nvidia/nemotron-3-ultra-550b-a55b:free
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 1m 8s
+Results written to /opt/trp2-harness/repo/runs/A/A-20261212T180347Z/result.json
+Inspect results by running `harbor view /opt/trp2-harness/repo/runs/A`
+Share results by running `harbor upload 
+/opt/trp2-harness/repo/runs/A/A-20261212T180347Z`
+
+Done: runs/A/A-20261212T180347Z. Next: node scripts/join-outcomes.mjs
+=== 2026-12-12T18:05:04Z B olofk__fusesoc-776_interface
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:56 0:00:00
+swe-rebench/swe-rebench-leaderboard • pi • google/gemma-4-26b-a4b-it:free
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 56s
+Results written to /opt/trp2-harness/repo/runs/B/B-20261212T180504Z/result.json
+Inspect results by running `harbor view /opt/trp2-harness/repo/runs/B`
+Share results by running `harbor upload 
+/opt/trp2-harness/repo/runs/B/B-20261212T180504Z`
+
+Done: runs/B/B-20261212T180504Z. Next: node scripts/join-outcomes.mjs
+=== 2026-12-12T18:06:09Z Best olofk__fusesoc-776_interface
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:55 0:00:00
+swe-rebench/swe-rebench-leaderboard • routed-pi • 
+nvidia/nemotron-3-ultra-550b-a55b:free
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 55s
+Results written to 
+/opt/trp2-harness/repo/runs/Best/Best-20261212T180609Z/result.json
+Inspect results by running `harbor view /opt/trp2-harness/repo/runs/Best`
+Share results by running `harbor upload 
+/opt/trp2-harness/repo/runs/Best/Best-20261212T180609Z`
+
+Done: runs/Best/Best-20261212T180609Z. Next: node scripts/join-outcomes.mjs
+=== 2026-12-12T18:07:12Z A sigma67__ytmusicapi-909_interface
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:01:05 0:00:00
+swe-rebench/swe-rebench-leaderboard • pi • 
+nvidia/nemotron-3-ultra-550b-a55b:free
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 1m 5s
+Results written to /opt/trp2-harness/repo/runs/A/A-20261212T180712Z/result.json
+Inspect results by running `harbor view /opt/trp2-harness/repo/runs/A`
+Share results by running `harbor upload 
+/opt/trp2-harness/repo/runs/A/A-20261212T180712Z`
+
+Done: runs/A/A-20261212T180712Z. Next: node scripts/join-outcomes.mjs
+=== 2026-12-12T18:08:26Z B sigma67__ytmusicapi-909_interface
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:53 0:00:00
+swe-rebench/swe-rebench-leaderboard • pi • google/gemma-4-26b-a4b-it:free
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 53s
+Results written to /opt/trp2-harness/repo/runs/B/B-20261212T180826Z/result.json
+Inspect results by running `harbor view /opt/trp2-harness/repo/runs/B`
+Share results by running `harbor upload 
+/opt/trp2-harness/repo/runs/B/B-20261212T180826Z`
+
+Done: runs/B/B-20261212T180826Z. Next: node scripts/join-outcomes.mjs
+=== 2026-12-12T18:09:27Z Best sigma67__ytmusicapi-909_interface
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:55 0:00:00
+swe-rebench/swe-rebench-leaderboard • routed-pi • 
+nvidia/nemotron-3-ultra-550b-a55b:free
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 55s
+Results written to 
+/opt/trp2-harness/repo/runs/Best/Best-20261212T180927Z/result.json
+Inspect results by running `harbor view /opt/trp2-harness/repo/runs/Best`
+Share results by running `harbor upload 
+/opt/trp2-harness/repo/runs/Best/Best-20261212T180927Z`
+
+Done: runs/Best/Best-20261212T180927Z. Next: node scripts/join-outcomes.mjs
+=== 2026-12-12T18:10:29Z all done

@@ -1,4 +1,4 @@
-"""Harbor agent: Harbor's stock Pi adapter plus the routed-harness plugin.
+"""Harbor agent: Harbor's stock Pi adapter (with host keys, see keyed_pi.py) plus the routed-harness plugin.
 
 Use with `harbor run -a harbor_ext.routed_pi:RoutedPi --ak version=1.8.0 -m openrouter/routed-auto`.
 
@@ -14,7 +14,7 @@ from __future__ import annotations
 import shlex
 from pathlib import Path
 
-from harbor.agents.installed.pi import Pi
+from harbor_ext.keyed_pi import KeyedPi
 from harbor.environments.base import BaseEnvironment
 
 PLUGIN_ROOT = Path(__file__).resolve().parent.parent
@@ -22,7 +22,7 @@ REMOTE_PLUGIN = "/opt/routed-harness"
 EXTENSION_DIRS = ("$HOME/.pi/agent/extensions/routed-harness", "/tmp/harbor-pi-agent/extensions/routed-harness")
 
 
-class RoutedPi(Pi):
+class RoutedPi(KeyedPi):
     @staticmethod
     def name() -> str:
         return "routed-pi"

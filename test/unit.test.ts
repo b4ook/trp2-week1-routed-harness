@@ -10,7 +10,7 @@ import { computeFeatures, type Msg } from "../src/features.ts";
 import { createRouter } from "../src/index.ts";
 import { loadPolicy, type Policy, priceFor, validatePolicy } from "../src/policy.ts";
 
-const POLICY_PATH = new URL("../policy/routing-policy.json", import.meta.url).pathname;
+const POLICY_PATH = new URL("../policy/routing-policy-openrouter.json", import.meta.url).pathname;
 const policy = loadPolicy(POLICY_PATH);
 const raw = () => JSON.parse(readFileSync(POLICY_PATH, "utf8"));
 const CHEAP = "google/gemma-4-26b-a4b-it:free";

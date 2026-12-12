@@ -28,6 +28,11 @@ import { Tracer } from "./trace.ts";
 export const PROVIDER = "openrouter";
 export const VIRTUAL_ID = "routed-auto";
 
+/** The Pi provider a policy model is served by (each allowed_models entry names its own). */
+export function providerOf(policy: Policy, modelId: string): string {
+	return policy.allowed_models.find((a) => a.id === modelId)?.provider ?? PROVIDER;
+}
+
 interface StoredState {
 	tier: number;
 	lastSwitchTurn: number;
@@ -181,8 +186,9 @@ export default async function routedHarness(pi: Pi) {
 		thinkingLevels: ["medium"],
 		async route(request: Pi, ctx: Pi) {
 			const { decision, state } = await router.route(request);
-			const model = ctx.modelRegistry.find(PROVIDER, decision.model);
-			if (!model) throw new Error(`routed-harness: model ${PROVIDER}/${decision.model} is not in Pi's catalog`);
+			const provider = providerOf(policy, decision.model);
+			const model = ctx.modelRegistry.find(provider, decision.model);
+			if (!model) throw new Error(`routed-harness: model ${provider}/${decision.model} is not in Pi's catalog`);
 			if (request.reason === "direct") return { model, thinkingLevel: decision.thinking };
 			const same =
 				request.state &&
@@ -281,7 +287,7 @@ export default async function routedHarness(pi: Pi) {
 			const say = (text: string) => (ctx.hasUI ? ctx.ui.notify(text, "info") : console.log(text));
 			if (arg === "off") {
 				router.off = true;
-				const pinned = ctx.modelRegistry.find(PROVIDER, policy.pinned_model_when_off);
+				const pinned = ctx.modelRegistry.find(providerOf(policy, policy.pinned_model_when_off), policy.pinned_model_when_off);
 				if (pinned) await pi.setModel(pinned);
 				router.tracer?.write("routing_off", { pinned: policy.pinned_model_when_off });
 				say(`Routing is off. Every call now goes to ${policy.pinned_model_when_off}.`);
