@@ -101,7 +101,7 @@ for (const config of dirs(join(ROOT, pass.base)).filter((c) => ["A", "B", "Best"
 				row.median_call_latency_ms = median(usage.map((u) => u.latency_ms).filter((x) => typeof x === "number"));
 				row.switches = lines.filter((l) => l.type === "decision" && l.switched).length;
 				row.plugin_loaded = lines.some((l) => l.type === "plugin_loaded");
-				row.trace = `traces/${pass.pair}/${config}/${r.task_name}.jsonl`;
+				row.trace = `traces/${pass.pair}/${config}/${String(r.task_name).split("/").pop()}.jsonl`;
 				mkdirSync(join(ROOT, "traces", pass.pair, config), { recursive: true });
 				const outcome = { type: "outcome", task: r.task_name, trial: row.trial, reward, resolved: row.resolved, source: row.source };
 				writeFileSync(join(ROOT, row.trace), `${[...lines, outcome].map((l) => JSON.stringify(l)).join("\n")}\n`);
