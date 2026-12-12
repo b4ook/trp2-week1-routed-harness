@@ -8,8 +8,15 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { join, relative } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname;
-const policy = JSON.parse(readFileSync(join(ROOT, "policy/routing-policy.json"), "utf8"));
-const price = Object.fromEntries(policy.allowed_models.map((m) => [m.id, m]));
+// Two held-out passes: the OpenRouter :free pair (runs/heldout-openrouter/, stopped by the daily
+// free-call limit) and the Gemini + Mistral pair (runs/A, runs/B, runs/Best). Each is priced at
+// its own policy.
+const PASSES = [
+	{ pair: "openrouter-free", base: "runs/heldout-openrouter", policyFile: "policy/routing-policy-openrouter.json" },
+	{ pair: "gemini-mistral", base: "runs", policyFile: "policy/routing-policy.json" },
+];
+let policy;
+let price = {};
 const rows = [];
 const dirs = (p) => (existsSync(p) ? readdirSync(p).filter((d) => statSync(join(p, d)).isDirectory()) : []);
 
@@ -52,10 +59,13 @@ const median = (xs) => {
 };
 
 // Only the three held-out configurations; runs/tuning/ never reaches RESULTS.md.
-for (const config of dirs(join(ROOT, "runs")).filter((c) => ["A", "B", "Best"].includes(c))) {
-	for (const job of dirs(join(ROOT, "runs", config))) {
-		for (const trial of dirs(join(ROOT, "runs", config, job))) {
-			const tdir = join(ROOT, "runs", config, job, trial);
+for (const pass of PASSES) {
+policy = JSON.parse(readFileSync(join(ROOT, pass.policyFile), "utf8"));
+price = Object.fromEntries(policy.allowed_models.map((m) => [m.id, m]));
+for (const config of dirs(join(ROOT, pass.base)).filter((c) => ["A", "B", "Best"].includes(c))) {
+	for (const job of dirs(join(ROOT, pass.base, config))) {
+		for (const trial of dirs(join(ROOT, pass.base, config, job))) {
+			const tdir = join(ROOT, pass.base, config, job, trial);
 			const resultFile = join(tdir, "result.json");
 			if (!existsSync(resultFile)) continue;
 			const r = JSON.parse(readFileSync(resultFile, "utf8"));
@@ -63,6 +73,7 @@ for (const config of dirs(join(ROOT, "runs")).filter((c) => ["A", "B", "Best"].i
 			const reward = rewards ? (rewards.reward ?? Object.values(rewards)[0]) : null;
 			const a = r.agent_result ?? {};
 			const row = {
+				pair: pass.pair,
 				config,
 				job,
 				trial: r.trial_name ?? trial,
@@ -90,8 +101,8 @@ for (const config of dirs(join(ROOT, "runs")).filter((c) => ["A", "B", "Best"].i
 				row.median_call_latency_ms = median(usage.map((u) => u.latency_ms).filter((x) => typeof x === "number"));
 				row.switches = lines.filter((l) => l.type === "decision" && l.switched).length;
 				row.plugin_loaded = lines.some((l) => l.type === "plugin_loaded");
-				row.trace = `traces/${config}/${r.task_name}.jsonl`;
-				mkdirSync(join(ROOT, "traces", config), { recursive: true });
+				row.trace = `traces/${pass.pair}/${config}/${r.task_name}.jsonl`;
+				mkdirSync(join(ROOT, "traces", pass.pair, config), { recursive: true });
 				const outcome = { type: "outcome", task: r.task_name, trial: row.trial, reward, resolved: row.resolved, source: row.source };
 				writeFileSync(join(ROOT, row.trace), `${[...lines, outcome].map((l) => JSON.stringify(l)).join("\n")}\n`);
 			} else if (row.input_tokens !== null) {
@@ -110,6 +121,7 @@ for (const config of dirs(join(ROOT, "runs")).filter((c) => ["A", "B", "Best"].i
 			rows.push(row);
 		}
 	}
+}
 }
 writeFileSync(join(ROOT, "runs", "summary.jsonl"), rows.map((r) => JSON.stringify(r)).join("\n") + (rows.length ? "\n" : ""));
 console.log(`${rows.length} trials joined into runs/summary.jsonl`);
