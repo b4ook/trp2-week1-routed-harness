@@ -1,0 +1,91 @@
+{
+  "version": "1.0.0",
+  "description": "Earlier pair (OpenRouter :free only), used until 12 Dec 2026 18:00 UTC and by the unit tests. POLICY.md explains every field.",
+  "allowed_models": [
+    {
+      "id": "google/gemma-4-26b-a4b-it:free",
+      "provider": "openrouter",
+      "label": "cheap",
+      "price_per_mtok": {
+        "input": 0.09,
+        "output": 0.27
+      },
+      "cache_read_multiplier": 0.1,
+      "cache_write_multiplier": 1.0,
+      "cache_ttl_seconds": 300
+    },
+    {
+      "id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "provider": "openrouter",
+      "label": "strong",
+      "price_per_mtok": {
+        "input": 0.6,
+        "output": 2.4
+      },
+      "cache_read_multiplier": 0.1,
+      "cache_write_multiplier": 1.0,
+      "cache_ttl_seconds": 300
+    }
+  ],
+  "tiers": [
+    {
+      "tier": 1,
+      "name": "cheap",
+      "model": "google/gemma-4-26b-a4b-it:free",
+      "thinking": "medium"
+    },
+    {
+      "tier": 2,
+      "name": "strong",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "thinking": "medium"
+    },
+    {
+      "tier": 3,
+      "name": "strong-high",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "thinking": "high"
+    }
+  ],
+  "start_tier": 2,
+  "pinned_model_when_off": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "cost_ceiling_usd_per_task": 0.5,
+  "latency_target_ms": 30000,
+  "sensitive_paths": [
+    {
+      "pattern": "payments/",
+      "min_tier": 2
+    },
+    {
+      "pattern": "auth/",
+      "min_tier": 2
+    },
+    {
+      "pattern": "ledger/",
+      "min_tier": 2
+    },
+    {
+      "pattern": "migrations/",
+      "min_tier": 2
+    }
+  ],
+  "step_up": {
+    "failed_commands_in_window": 2,
+    "failing_test_runs_in_window": 2,
+    "same_file_edits_in_window": 3,
+    "turns_without_progress": 4,
+    "window_turns": 6,
+    "ignores_payback": true
+  },
+  "step_down": {
+    "passing_turns_in_a_row": 3,
+    "only_when_cache_cold_or_payback": true
+  },
+  "no_switch": {
+    "min_dwell_turns": 3,
+    "payback_horizon_calls": 5,
+    "never_switch_mid_retry": true
+  },
+  "effort_change_keeps_cache": true,
+  "expected_output_tokens_per_call": 800
+}
