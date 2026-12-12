@@ -44,6 +44,27 @@ scripts/run-config.sh Best   # Pi + this plugin
 node scripts/join-outcomes.mjs && node scripts/results.mjs
 ```
 
+## Where it runs
+
+The runner is installed on a Hostinger KVM 2 VPS (Ubuntu 24.04, x86_64, 2 vCPU, 8 GB), self-contained under `/opt/trp2-harness`:
+
+| Path | What it is |
+|---|---|
+| `node/` | Node 22.24 and Pi 1.8.0 (`npm install -g` with the prefix set here, nothing system-wide) |
+| `venv/` | Python 3.12 virtual environment with `harbor==0.28.0`, made with `uv` (`bin/uv`) |
+| `repo/` | This repository, branch `final-build`, cloned with a read-only deploy key |
+| `env.sh` | Puts the above on `PATH` and loads `.env` |
+| `.env` | `OPENROUTER_API_KEY`, mode 600, root only, never committed |
+
+On 12 Dec 2026 the unit tests (25/25), the next-call check against the mock and the Harbor adapter import all passed there. Trials use the host's Docker, one at a time (`N_CONCURRENT=1`), next to other services on the same machine; nothing listens on a port and no firewall or DNS change was needed.
+
+```bash
+cd /opt/trp2-harness && . ./env.sh && cd repo
+scripts/run-config.sh A   # then B, then Best
+```
+
+Removing it: `rm -rf /opt/trp2-harness`, remove the SWE-rebench images Harbor pulled, and delete the deploy key on GitHub.
+
 ## Checks you can run without a key
 
 ```bash

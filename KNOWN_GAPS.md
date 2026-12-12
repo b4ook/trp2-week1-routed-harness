@@ -4,7 +4,7 @@ What this submission does not do, or has not shown yet. Each line says what woul
 
 ## Not yet run
 
-- **No benchmark runs yet.** A, B and Best have not run on the held-out tasks, so RESULTS.md holds no numbers. Closing it needs the held-out ids and runs with an OpenRouter key on my own machine (`scripts/run-config.sh`).
+- **No benchmark runs yet.** A, B and Best have not run on the held-out tasks, so RESULTS.md holds no numbers. The runner is installed and checked on the VPS (see README, "Where it runs"); the held-out ids were not in hand before the deadline, so `runs/heldout-ids.txt` is still empty and no run was started. Closing it needs the ids, then `scripts/run-config.sh` A, B and Best on the VPS.
 - **No Harbor trace yet.** The plugin is shown loading and routing in Pi 1.8.0 against a local mock of OpenRouter (`traces/selftest-mock/`), not inside a Harbor trial. The first Best trial's `plugin_loaded` record will close this.
 - **Harbor adapter untested in a trial.** `harbor_ext/routed_pi.py` imports cleanly under Harbor 0.28.0, but its `install()` has not run in a container yet.
 - **Free-tier limits.** 50 requests a day on the free models is fewer than one task of A, B and Best each on most SWE-rebench tasks need. The held-out set may need to be small, or run over several days, or with credit added.
