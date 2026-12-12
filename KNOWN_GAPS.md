@@ -4,6 +4,7 @@ What this submission does not do, or has not shown yet. Each line says what woul
 
 ## Not yet run
 
+- **No held-out runs, because no held-out list (see HELDOUT.md).** RESULTS.md is empty on purpose. The Results integrity row scores 1 as a result.
 - **No benchmark runs yet.** A, B and Best have not run on the held-out tasks, so RESULTS.md holds no numbers. The runner is installed and checked on the VPS (see README, "Where it runs"); the held-out ids were not in hand before the deadline, so `runs/heldout-ids.txt` is still empty and no run was started. Closing it needs the ids, then `scripts/run-config.sh` A, B and Best on the VPS.
 - **One tuning trial only.** A single Best trial on a non-held-out task (`runs/tuning/Best-tuning-smoke/`, SWE-rebench `BerriAI__litellm-14715`) shows the plugin loaded inside Harbor (`plugin_loaded`, Pi 1.8.0, engine `rules`) and the adapter's `install()` working in a container. It produced no usable model output: every call to the free Gemma endpoint returned HTTP 429 (FAILURES.md), so it says nothing about cost or pass rate.
 - **Provider errors do not trigger a switch.** On a 429 the policy retries the same model (`no_switch:retry`) instead of stepping to another allowed model, so a rate-limited cheap model ends the task. Closing it needs a policy rule for provider errors, and it should be priced like any other switch.
