@@ -13,9 +13,17 @@ export const POLICIES = {
 export const LABEL_FEE = 8;
 export const r2 = (x) => Math.round((x + Number.EPSILON) * 100) / 100;
 
+// The shop runs on US Eastern time: a timestamp is turned into its Eastern calendar date.
+export function easternDate(s) {
+  const str = String(s);
+  if (!/T\d{2}:/.test(str)) return str;
+  const dt = new Date(str);
+  if (Number.isNaN(dt.getTime())) return str;
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(dt);
+}
 export function dayIndex(delivered, now) {
-  const d = Date.UTC(...ymd(delivered));
-  const n = Date.UTC(...ymd(now));
+  const d = Date.UTC(...ymd(easternDate(delivered)));
+  const n = Date.UTC(...ymd(easternDate(now)));
   return Math.round((n - d) / 86400000);
 }
 function ymd(s) {
@@ -26,7 +34,7 @@ function ymd(s) {
 
 export function fullRefundWindow(policy, deliveredDate) {
   if (!policy.holiday) return policy.window;
-  const md = String(deliveredDate).slice(5, 10);
+  const md = String(easternDate(deliveredDate)).slice(5, 10);
   if (md >= policy.holiday.fromMonthDay && md <= policy.holiday.toMonthDay) return policy.holiday.window;
   return policy.window;
 }

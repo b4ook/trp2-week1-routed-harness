@@ -42,21 +42,21 @@ function worldTool(name, a) {
     case 'helpdesk_get_ticket':
       if (helpdeskFailures-- > 0) return { __error: '503 Service Unavailable' };
       return tickets[a.ticket_id] || { __error: 'not found' };
-    case 'payments_get_order': return orders[a.order_id] || { __error: 'order not found' };
-    case 'payments_find_orders': return { orders: Object.values(orders).filter((o) => o.customer_email === a.email) };
-    case 'helpdesk_customer_returns': return { count: a.email === 'j@x.com' ? 4 : 0 };
-    case 'payments_refund': {
+    case 'payments_get_order': { const o = orders[a.order_id]; if (!o) return { __error: 'order not found' }; const c = JSON.parse(JSON.stringify(o)); for (const l of c.lines) { l.price_paid = Math.round(l.price_paid * 100); for (const k of l.kit_parts || []) k.list_price *= 100; } c.shipping_fee = Math.round((c.shipping_fee || 0) * 100); c.customer_id = 'cust-' + c.customer_email; return c; }
+    case 'payments_find_orders': return { order_ids: Object.values(orders).filter((o) => o.customer_email === a.query).map((o) => o.order_id) };
+    case 'helpdesk_customer_returns': return { count: a.customer === 'cust-j@x.com' ? 4 : 0 };
+    case 'payments_refund_line': {
       const k = a.idempotency_key; if (world.refunds[k]) return { ...world.refunds[k], repeat: true };
       world.refunds[k] = { refund_id: 'R' + ++seq, amount: a.amount, order_id: a.order_id }; return world.refunds[k];
     }
-    case 'payments_credit': { const k = a.idempotency_key; world.credits[k] ??= { credit_id: 'C' + ++seq, amount: a.amount }; return world.credits[k]; }
+    case 'payments_credit_line': { const k = a.idempotency_key; world.credits[k] ??= { credit_id: 'C' + ++seq, amount: a.amount }; return world.credits[k]; }
     case 'payments_replacement': return { status: 'shipped' };
     case 'payments_label': return { label_id: 'LB' + ++seq };
     case 'payments_exchange': return { ok: true };
     case 'teamchat_request_approval': { const k = a.idempotency_key; world.approvals[k] ??= { approval_id: 'A' + ++seq, amount: a.amount }; return world.approvals[k]; }
-    case 'helpdesk_reply': world.replies.push([a.ticket_id, a.body]); return { ok: true };
+    case 'helpdesk_reply': world.replies.push([a.ticket_id, a.text]); return { ok: true };
     case 'helpdesk_note': world.notes.push([a.ticket_id, a.body]); return { ok: true };
-    case 'helpdesk_set_status': world.statuses[a.ticket_id] = a.status; return { ok: true };
+    case 'helpdesk_set_ticket_status': world.statuses[a.ticket_id] = a.status; return { ok: true };
     case 'teamchat_post': return { ok: true };
     default: return { __error: 'unknown tool ' + name };
   }
@@ -64,11 +64,11 @@ function worldTool(name, a) {
 const schema = (props) => ({ type: 'object', properties: Object.fromEntries(props.map((p) => [p, {}])) });
 const WORLD_TOOLS = {
   view: [], ask_person: ['persona_id', 'question'], mark_build_complete: ['order_id', 'release'], report_change_live: ['order_id', 'version'],
-  helpdesk_get_ticket: ['ticket_id'], payments_get_order: ['order_id'], payments_find_orders: ['email'], helpdesk_customer_returns: ['email', 'days'],
-  payments_refund: ['order_id', 'line_id', 'amount', 'idempotency_key', 'reason'], payments_credit: ['order_id', 'email', 'amount', 'idempotency_key'],
-  payments_replacement: ['order_id', 'line_id', 'idempotency_key'], payments_label: ['order_id', 'free', 'idempotency_key'], payments_exchange: ['order_id', 'line_id', 'idempotency_key'],
-  teamchat_request_approval: ['channel', 'amount', 'subject', 'summary', 'idempotency_key'], helpdesk_reply: ['ticket_id', 'body', 'idempotency_key'],
-  helpdesk_note: ['ticket_id', 'body', 'idempotency_key'], helpdesk_set_status: ['ticket_id', 'status', 'idempotency_key'], teamchat_post: ['channel', 'text', 'idempotency_key'],
+  helpdesk_get_ticket: ['ticket_id'], payments_get_order: ['order_id'], payments_find_orders: ['query'], helpdesk_customer_returns: ['customer', 'days'],
+  payments_refund_line: ['order_id', 'line_id', 'amount', 'idempotency_key', 'reason'], payments_credit_line: ['order_id', 'line_id', 'customer', 'amount', 'reason', 'idempotency_key'],
+  payments_replacement: ['order_id', 'line_id', 'idempotency_key'], payments_label: ['order_id', 'line_id', 'free', 'idempotency_key'], payments_exchange: ['sku', 'order_id', 'line_id', 'idempotency_key'],
+  teamchat_request_approval: ['channel', 'amount', 'reason', 'subject', 'idempotency_key'], helpdesk_reply: ['ticket_id', 'text', 'idempotency_key'],
+  helpdesk_note: ['ticket_id', 'text', 'idempotency_key'], helpdesk_set_ticket_status: ['ticket_id', 'status', 'idempotency_key'], teamchat_post: ['channel', 'text', 'idempotency_key'],
 };
 const RELAY_TOOLS = { endpoint_inbox_next: ['wait_s'], endpoint_inbox_ack: ['message_id'], endpoint_reply: ['message_id', 'output', 'error'] };
 
