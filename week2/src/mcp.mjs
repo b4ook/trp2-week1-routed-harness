@@ -66,7 +66,7 @@ export class McpClient {
         const tl = await this._post({ jsonrpc: '2.0', id: this.nextId++, method: 'tools/list', params: {} });
         this.tools = {};
         for (const t of tl?.result?.tools || []) this.tools[t.name] = t;
-        log('mcp', { client: this.name, tools: Object.keys(this.tools) });
+        log('mcp', { client: this.name, tools: Object.keys(this.tools), schemas: Object.fromEntries(Object.values(this.tools).map((t) => [t.name, Object.keys(t.inputSchema?.properties || {})])) });
       })().catch((e) => { this.ready = null; throw e; });
     }
     return this.ready;
