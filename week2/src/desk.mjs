@@ -208,7 +208,7 @@ export class Desk {
 
   async reply(ticket, text) { await this.call('helpdesk_reply', { ticket_id: ticket.id, body: text, message: text, text, idempotency_key: this.key(ticket, 'reply', String(text.length)) }); }
   async note(ticket, text) { await this.call('helpdesk_note', { ticket_id: ticket.id, body: text, note: text, text, idempotency_key: this.key(ticket, 'note', String(text.length)) }); }
-  async status(ticket, s) { await this.call('helpdesk_set_ticket_status', { ticket_id: ticket.id, status: s, idempotency_key: this.key(ticket, 'status', s) }); }
+  async status(ticket, s) { await this.call(this.world.tools?.helpdesk_set_ticket_status ? 'helpdesk_set_ticket_status' : 'helpdesk_set_status', { ticket_id: ticket.id, status: s, idempotency_key: this.key(ticket, 'status', s) }); }
 
   async act(ticket, order, d, policy) {
     const rulesTxt = (d.rules || []).join(', ');
@@ -302,9 +302,9 @@ export class Desk {
       if (part <= 0) continue;
       const cents = Math.round(part * 100);
       if (action === 'credit') {
-        await this.call('payments_credit_line', { order_id: orderId, line_id: l.id, customer, amount: cents, reason: 'Halden Trail returns policy', idempotency_key: this.key(ticket, 'credit', l.id) });
+        await this.call(this.world.tools?.payments_credit_line ? 'payments_credit_line' : 'payments_credit', { order_id: orderId, line_id: l.id, customer, customer_id: customer, customer_email: ticket.email, email: ticket.email, amount: cents, reason: 'Halden Trail returns policy', idempotency_key: this.key(ticket, 'credit', l.id) });
       } else {
-        await this.call('payments_refund_line', { order_id: orderId, line_id: l.id, amount: cents, reason: 'Halden Trail returns policy', idempotency_key: this.key(ticket, 'refund', l.id) });
+        await this.call(this.world.tools?.payments_refund_line ? 'payments_refund_line' : 'payments_refund', { order_id: orderId, line_id: l.id, amount: cents, reason: 'Halden Trail returns policy', idempotency_key: this.key(ticket, 'refund', l.id) });
       }
       left = r2(left - part);
       if (left <= 0) break;

@@ -49,6 +49,7 @@ async function submitOrder(args) {
   const product_id = args.kind === 'change' ? (args.product_id || 'halden-refund-desk') : (args.product_id || 'halden-refund-desk');
   state.orders[id] = { order_id: id, run_id: args.run_id, kind: args.kind, product_id, state: 'queued', stage: 'received', request_text: args.request_text, virtual_now: args.virtual_now, received_at: new Date().toISOString() };
   save();
+  if (args.world?.mcp_url) { state.lastWorld = { run_id: args.run_id, world: args.world }; save(); }
   const ctx = worldFor(args);
   log('order', { order_id: id, kind: args.kind, run_id: args.run_id, client: args.client_name, request_text: args.request_text, virtual_now: args.virtual_now });
   const job = args.kind === 'change' ? runChange(args, ctx) : runBuild(args, ctx);
@@ -122,6 +123,8 @@ function orderStatus(args) {
   return { state: o.state, stage: o.stage, note: o.note, release: o.release };
 }
 
+// After a restart, reconnect to the run's world from the saved order.
+if (state.lastWorld?.world?.mcp_url) worldFor(state.lastWorld);
 const inflight = new Map();
 async function deliver(args) {
   const rid = args.request_id;
