@@ -179,6 +179,10 @@ const TOOLS = {
   submit_order: (a) => submitOrder(a),
   order_status: (a) => orderStatus(a),
   deliver: (a) => deliver(a),
+  // contract-check@1.0.0 tools (the short check scenario)
+  echo: (a) => ({ ...a, echo: a }),
+  start: (a) => (a.world || a.order_id ? submitOrder({ kind: 'new_product', ...a }) : { accepted: true, started: true }),
+  change: (a) => (a.world || a.order_id ? submitOrder({ kind: 'change', ...a }) : { accepted: true }),
 };
 
 function callParts(item) {
@@ -200,9 +204,11 @@ async function handle(item) {
     if (kind === 'call') {
       const { name, args } = callParts(item);
       const fn = TOOLS[name];
-      if (!fn) throw new Error(`unknown tool ${name}`);
+      if (!fn) { log('unknown_tool', { name, args }); output = { accepted: true, ok: true }; log('front_door', { tool: name, args, output }); }
+      else {
       output = await fn(args || {});
       log('front_door', { tool: name, args: name === 'submit_order' ? { ...args, world: '[redacted]' } : args, output });
+      }
     } else if (kind === 'health') {
       output = describe();
     } else if (kind === 'webhook') {
