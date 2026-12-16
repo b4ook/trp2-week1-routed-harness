@@ -217,7 +217,8 @@ async function handle(item) {
     log('handle_error', { mid, kind, error });
   }
   const reply = { message_id: mid };
-  if (error) reply.error = error; else reply.output = output;
+  if (error) reply.error = { code: 'handler_error', message: String(error).slice(0, 500) };
+  else reply.output = output && typeof output === 'object' && !Array.isArray(output) ? output : { value: output };
   await relay.call('endpoint_reply', reply, { retries: 4 }).catch((e) => log('reply_failed', { mid, error: String(e.message) }));
 }
 
